@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="托业10天" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>TOEIC 托业必备词 10天冲刺交互题库</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">TOEIC</div>
+        <div>
+          <h1>托业必备词 · 10天冲刺题库</h1>
+          <p class="subtitle">27页去重勘误 · 词义单选 + Part 5 语境 + 拼写听写</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="stat-pill" title="已掌握词条">
+          <span class="dot dot-green"></span>
+          <span>掌握 <strong id="stat-mastered">0</strong>/<strong id="stat-total">0</strong></span>
+        </div>
+        <div class="stat-pill" title="待复习错题">
+          <span class="dot dot-red"></span>
+          <span>错题 <strong id="stat-mistakes">0</strong></span>
+        </div>
+        <button class="btn btn-sync btn-sm" id="btn-open-sync" title="电脑与手机同步设置">
+          <span class="sync-dot" id="sync-dot"></span>
+          <span id="sync-status-text">云同步</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-export" title="导出学习进度">导出</button>
+        <label class="btn btn-ghost btn-sm" title="导入学习进度">
+          导入
+          <input type="file" id="input-import" accept=".json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <!-- Desktop Primary Navigation Tabs -->
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav-tab active" data-view="dashboard">
+        <span>📅</span> 10天计划看板
+      </button>
+      <button class="nav-tab" data-view="study">
+        <span>📖</span> 词表速览 & 听读
+      </button>
+      <button class="nav-tab" data-view="quiz">
+        <span>🎯</span> 三合一刷题训练
+      </button>
+      <button class="nav-tab" data-view="mistakes">
+        <span>🔥</span> 错题本 <span class="badge" id="nav-mistake-badge">0</span>
+      </button>
+      <button class="nav-tab" data-view="errata">
+        <span>⚠️</span> 原文档勘误表
+      </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-card">
+          <div class="hero-left">
+            <span class="tag-pill">10-Day Sprint · PC & 手机同步适配</span>
+            <h2>科学分阶 · 10天吃透托业高频核心词与短语</h2>
+            <p>
+              已将原文档 27 页合并去重并修正 14 处错误，重构为 10 天任务（480 词 + 120 道 Part 5 商务语境题）。
+              建议流程：<strong>词表听读 → 词义单选 → Part 5 实战 → 拼写听写</strong>。
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btn-continue-plan">继续当前进度</button>
+              <button class="btn btn-outline" id="btn-quick-mistake-quiz">刷错题本</button>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" width="132" height="132" viewBox="0 0 132 132">
+                <circle class="ring-bg" cx="66" cy="66" r="56" />
+                <circle class="ring-fill" id="overall-ring" cx="66" cy="66" r="56" />
+              </svg>
+              <div class="ring-text">
+                <strong id="overall-pct">0%</strong>
+                <span>总进度</span>
+              </div>
+            </div>
+            <div class="mini-metrics">
+              <div><strong id="metric-done-days">0</strong><span>已完成天数</span></div>
+              <div><strong id="metric-answered">0</strong><span>累计刷题</span></div>
+              <div><strong id="metric-accuracy">0%</strong><span>总正确率</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>十天学习路线图</h3>
+          <span class="muted">点击任意一天即可查看词表或开始专项刷题</span>
+        </div>
+        <div class="days-grid" id="days-grid"></div>
+      </section>
+
+      <!-- VIEW 2: STUDY WORD LIST -->
+      <section id="view-study" class="view">
+        <div class="toolbar">
+          <div class="toolbar-group toolbar-stretch">
+            <select id="study-day-select" class="select"></select>
+            <input type="text" id="study-search" class="input" placeholder="搜索英文、中文或考点..." />
+          </div>
+          <div class="toolbar-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="toggle-hide-cn" /> 遮挡中文（点击翻看）
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="toggle-only-unmastered" /> 仅看未掌握
+            </label>
+            <button class="btn btn-primary btn-sm" id="btn-start-day-quiz">开始本日刷题 →</button>
+          </div>
+        </div>
+        <div class="day-banner" id="study-day-banner"></div>
+        <div class="vocab-grid" id="vocab-grid"></div>
+      </section>
+
+      <!-- VIEW 3: QUIZ ARENA -->
+      <section id="view-quiz" class="view">
+        <!-- Quiz Setup Panel -->
+        <div id="quiz-setup" class="setup-panel">
+          <div class="setup-header">
+            <h2>选择训练范围与题型</h2>
+            <p class="muted">三种题型全覆盖，支持按天专项突破或全库综合模拟</p>
+          </div>
+
+          <div class="setup-grid">
+            <div class="setup-block">
+              <label class="block-label">1. 选择范围</label>
+              <select id="quiz-scope" class="select select-lg"></select>
+            </div>
+
+            <div class="setup-block">
+              <label class="block-label">2. 题目数量</label>
+              <div class="pill-group" id="quiz-count-group">
+                <button class="pill-btn" data-count="10">10 题</button>
+                <button class="pill-btn active" data-count="15">15 题</button>
+                <button class="pill-btn" data-count="25">25 题</button>
+                <button class="pill-btn" data-count="999">本组全部</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-block">
+            <label class="block-label">3. 选择刷题模式</label>
+            <div class="mode-cards" id="quiz-mode-cards">
+              <div class="mode-card active" data-mode="mc_en2cn">
+                <div class="mode-icon">🔤</div>
+                <h4>英译中单选</h4>
+                <p>看英文词/短语选中文释义，适合第一遍快速过词</p>
+              </div>
+              <div class="mode-card" data-mode="mc_cn2en">
+                <div class="mode-icon">🔁</div>
+                <h4>中译英单选</h4>
+                <p>看中文释义选对应英文，强化双向回忆与形近词辨析</p>
+              </div>
+              <div class="mode-card" data-mode="part5">
+                <div class="mode-icon">💼</div>
+                <h4>Part 5 商务语境填空</h4>
+                <p>托业真题风格单句完形，精练商务搭配、词性与固定短语</p>
+              </div>
+              <div class="mode-card" data-mode="spelling">
+                <div class="mode-icon">⌨️</div>
+                <h4>拼写默写模式</h4>
+                <p>看中文与词性提示亲手拼写英文，附渐进字母提示</p>
+              </div>
+              <div class="mode-card" data-mode="dictation">
+                <div class="mode-icon">🎧</div>
+                <h4>纯听音听写模式</h4>
+                <p>先听语音拼写英文，模拟托业听力辨音，可按需看提示</p>
+              </div>
+              <div class="mode-card" data-mode="mixed">
+                <div class="mode-icon">⚡</div>
+                <h4>三合一综合特训</h4>
+                <p>单选 + Part 5 语境 + 拼写听写混合出题，检验真实掌握度</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-footer">
+            <div class="voice-config">
+              <span>语音：</span>
+              <select id="voice-accent" class="select select-sm">
+                <option value="en-US">美式 (US)</option>
+                <option value="en-GB">英式 (UK)</option>
+              </select>
+              <select id="voice-rate" class="select select-sm">
+                <option value="0.8">0.8x</option>
+                <option value="0.95" selected>1.0x</option>
+                <option value="1.15">1.15x</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-lg btn-mobile-full" id="btn-launch-quiz">开始刷题 🚀</button>
+          </div>
+        </div>
+
+        <!-- Active Quiz Session -->
+        <div id="quiz-runner" class="quiz-runner hidden">
+          <div class="quiz-topbar">
+            <button class="btn btn-ghost btn-sm" id="btn-exit-quiz">← 返回</button>
+            <div class="quiz-progress-wrap">
+              <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+              </div>
+              <span class="quiz-counter" id="quiz-counter">1 / 15</span>
+            </div>
+            <div class="quiz-live-score">
+              <span class="score-ok">✓ <b id="live-correct">0</b></span>
+              <span class="score-bad">✗ <b id="live-wrong">0</b></span>
+            </div>
+          </div>
+
+          <div class="question-card" id="question-card">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Quiz Result Summary -->
+        <div id="quiz-summary" class="quiz-summary hidden">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- VIEW 4: MISTAKES -->
+      <section id="view-mistakes" class="view">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <h3>错题本（自动收录答错的词汇与 Part 5 题）</h3>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-primary btn-sm" id="btn-practice-mistakes">重刷全部错题</button>
+            <button class="btn btn-ghost btn-sm" id="btn-clear-mistakes">清空</button>
+          </div>
+        </div>
+        <div id="mistakes-list" class="mistakes-list"></div>
+      </section>
+
+      <!-- VIEW 5: ERRATA -->
+      <section id="view-errata" class="view">
+        <div class="errata-intro">
+          <h3>⚠️ 原文档（27 页 PDF）勘误与重要补充对照表</h3>
+          <p>
+            原托业必备词文档由四份网络资料拼接而成，存在若干拼写错误、行错位释义或遗漏托业高频商务义项。
+            本交互题库已全部修正，以下清单帮你彻底避雷：
+          </p>
+        </div>
+        <div class="errata-table-wrap">
+          <table class="errata-table">
+            <thead>
+              <tr>
+                <th>原文档位置</th>
+                <th>原文写法（有误/不全）</th>
+                <th>正确拼写 / 托业核心释义</th>
+                <th>避坑说明</th>
+              </tr>
+            </thead>
+            <tbody id="errata-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar (visible on small screens) -->
+  <nav class="bottom-nav" aria-label="移动端底部导航">
+    <button class="bnav-item active" data-view="dashboard">
+      <span class="bnav-icon">📅</span>
+      <span class="bnav-label">计划</span>
+    </button>
+    <button class="bnav-item" data-view="study">
+      <span class="bnav-icon">📖</span>
+      <span class="bnav-label">词表</span>
+    </button>
+    <button class="bnav-item" data-view="quiz">
+      <span class="bnav-icon">🎯</span>
+      <span class="bnav-label">刷题</span>
+    </button>
+    <button class="bnav-item" data-view="mistakes">
+      <span class="bnav-icon">🔥<span class="bnav-badge hidden" id="bnav-mistake-badge">0</span></span>
+      <span class="bnav-label">错题</span>
+    </button>
+    <button class="bnav-item" data-view="errata">
+      <span class="bnav-icon">⚠️</span>
+      <span class="bnav-label">勘误</span>
+    </button>
+  </nav>
+
+  <!-- Sync Modal -->
+  <div id="sync-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="sync-modal-title">☁️ 电脑 & 手机进度同步中心</h3>
+        <button class="icon-btn" id="btn-close-sync" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sync-status-banner" id="sync-modal-banner">
+          正在检测同步状态...
+        </div>
+
+        <!-- Mode 1: LAN Auto Sync -->
+        <div class="sync-section">
+          <h4>🏠 方式一：同 Wi-Fi 免账号自动同步</h4>
+          <p class="muted" id="lan-sync-desc">
+            当你通过 <code>手机同WiFi访问.bat</code> 启动服务，并在电脑打开 <code>http://localhost:8088</code>、手机打开局域网网址时，系统会自动开启双向同步，无需登录任何账号。
+          </p>
+        </div>
+
+        <!-- Mode 2: Personal Cloud Account (Private GitHub Gist) -->
+        <div class="sync-section">
+          <h4>🌐 方式二：个人专属云端账号（出门用流量也能自动同步）</h4>
+          <p class="muted">
+            绑定你本人的 GitHub 私密云端空间（仅自己可见），电脑和手机无论在哪都会自动双向合并进度、互不覆盖。
+          </p>
+
+          <!-- Logged-in view -->
+          <div id="cloud-logged-in" class="cloud-box hidden">
+            <div class="cloud-connected-info">
+              <div><strong>✅ 已登录个人云同步</strong></div>
+              <div class="muted" id="cloud-gist-info"></div>
+              <div class="muted" id="cloud-last-sync"></div>
+            </div>
+            <div class="cloud-code-box">
+              <label class="block-label">📱 另一台设备一键登录码（含个人密钥，请仅发给自己保存）：</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="btn-copy-sync-code">复制专属登录码</button>
+                <button class="btn btn-outline btn-sm" id="btn-sync-now">🔄 立即同步</button>
+                <button class="btn btn-ghost btn-sm" id="btn-cloud-logout">退出云账号</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logged-out view -->
+          <div id="cloud-logged-out" class="cloud-box">
+            <div class="sync-tabs">
+              <button class="pill-btn active" id="tab-first-device">首次登录（电脑端）</button>
+              <button class="pill-btn" id="tab-second-device">用登录码绑定（手机端）</button>
+            </div>
+
+            <div id="panel-first-device">
+              <ol class="sync-steps">
+                <li>
+                  点此打开 GitHub 生成仅含 <code>gist</code> 权限的私人密钥：
+                  <a href="https://github.com/settings/tokens/new?scopes=gist&description=TOEIC-10Day-Sync" target="_blank" rel="noopener">一键前往生成 Token ↗</a>
+                </li>
+                <li>拉到页面最底点击绿色 <strong>Generate token</strong>，复制以 <code>ghp_</code> 开头的密钥。</li>
+                <li>粘贴到下方并点击「开启个人云同步」，系统会自动为你创建私密云端存档并生成手机登录码！</li>
+              </ol>
+              <div class="sync-form-row">
+                <input type="password" id="input-gh-token" class="input" placeholder="粘贴你的 GitHub Token (ghp_...)" autocomplete="off" />
+                <input type="text" id="input-gh-gist" class="input" placeholder="云存档 ID（首次使用请留空，自动创建）" autocomplete="off" />
+                <button class="btn btn-primary" id="btn-cloud-connect">开启个人云同步</button>
+              </div>
+            </div>
+
+            <div id="panel-second-device" class="hidden">
+              <p class="muted" style="margin-bottom:10px;">
+                把电脑端复制的「专属登录码」通过微信文件传输助手发到手机，粘贴到下方即可一步绑定：
+              </p>
+              <div class="sync-form-row">
+                <textarea id="input-sync-code" class="input" rows="3" placeholder="在此粘贴电脑端生成的专属登录码..."></textarea>
+                <button class="btn btn-primary" id="btn-apply-sync-code">一键登录并同步进度</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Data Scripts -->
+  <script src="data/meta.js"></script>
+  <script src="data/day01.js"></script>
+  <script src="data/day02.js"></script>
+  <script src="data/day03.js"></script>
+  <script src="data/day04.js"></script>
+  <script src="data/day05.js"></script>
+  <script src="data/day06.js"></script>
+  <script src="data/day07.js"></script>
+  <script src="data/day08.js"></script>
+  <script src="data/day09.js"></script>
+  <script src="data/day10.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
