@@ -150,6 +150,9 @@ body {
   border-radius: 999px;
   font-weight: 700;
 }
+.badge-green {
+  background: var(--green);
+}
 
 .nav-tab.active .badge {
   background: rgba(255, 255, 255, 0.25);
@@ -716,6 +719,40 @@ body {
   flex-wrap: wrap;
 }
 
+.q-meta-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-known {
+  background: var(--green-soft);
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+.btn-known:hover:not(:disabled) {
+  background: #dcfce7;
+  border-color: var(--green);
+}
+.btn-known:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.known-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 .q-type-tag {
   background: var(--primary-soft);
   color: var(--primary);
@@ -1241,7 +1278,7 @@ body {
 
   .bottom-nav {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     position: fixed;
     left: 0;
     right: 0;

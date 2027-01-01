@@ -59,6 +59,9 @@
       <button class="nav-tab" data-view="mistakes">
         <span>🔥</span> 错题本 <span class="badge" id="nav-mistake-badge">0</span>
       </button>
+      <button class="nav-tab" data-view="known">
+        <span>✅</span> 熟词本 <span class="badge badge-green" id="nav-known-badge">0</span>
+      </button>
       <button class="nav-tab" data-view="errata">
         <span>⚠️</span> 原文档勘误表
       </button>
@@ -249,6 +252,20 @@
         <div id="mistakes-list" class="mistakes-list"></div>
       </section>
 
+      <!-- VIEW 4.5: KNOWN WORDS -->
+      <section id="view-known" class="view">
+        <div class="toolbar">
+          <div class="toolbar-group toolbar-stretch">
+            <h3>✅ 熟词本（已斩词汇，下次刷词自动跳过）</h3>
+            <input type="text" id="known-search" class="input" placeholder="搜索已斩熟词..." />
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-ghost btn-sm" id="btn-clear-known">清空熟词本</button>
+          </div>
+        </div>
+        <div id="known-list" class="mistakes-list"></div>
+      </section>
+
       <!-- VIEW 5: ERRATA -->
       <section id="view-errata" class="view">
         <div class="errata-intro">
@@ -292,6 +309,10 @@
     <button class="bnav-item" data-view="mistakes">
       <span class="bnav-icon">🔥<span class="bnav-badge hidden" id="bnav-mistake-badge">0</span></span>
       <span class="bnav-label">错题</span>
+    </button>
+    <button class="bnav-item" data-view="known">
+      <span class="bnav-icon">✅</span>
+      <span class="bnav-label">熟词</span>
     </button>
     <button class="bnav-item" data-view="errata">
       <span class="bnav-icon">⚠️</span>

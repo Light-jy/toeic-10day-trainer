@@ -49,6 +49,12 @@
     Object.keys(mastered).forEach((k) => {
       if (mastered[k] && !masteredAt[k]) masteredAt[k] = 1;
     });
+    const known = s.known && typeof s.known === "object" ? Object.assign({}, s.known) : {};
+    const knownAt = s.knownAt && typeof s.knownAt === "object" ? Object.assign({}, s.knownAt) : {};
+    const unknownAt = s.unknownAt && typeof s.unknownAt === "object" ? Object.assign({}, s.unknownAt) : {};
+    Object.keys(known).forEach((k) => {
+      if (known[k] && !knownAt[k]) knownAt[k] = 1;
+    });
     const mistakes = Array.isArray(s.mistakes)
       ? s.mistakes.map((m) => Object.assign({ updatedAt: 1, wrongCount: 1 }, m))
       : [];
@@ -65,6 +71,9 @@
       mastered,
       masteredAt,
       unmasteredAt,
+      known,
+      knownAt,
+      unknownAt,
       mistakes,
       clearedMistakesAt,
       deviceStats,
@@ -105,6 +114,25 @@
     }
   }
 
+  function setWordKnown(id, isKnown) {
+    const now = Date.now();
+    if (isKnown) {
+      state.known[id] = true;
+      state.knownAt[id] = now;
+      state.mastered[id] = true;
+      state.masteredAt[id] = now;
+      const mKey = "word:" + id;
+      const idx = state.mistakes.findIndex((m) => m.key === mKey);
+      if (idx !== -1) {
+        state.mistakes.splice(idx, 1);
+        state.clearedMistakesAt[mKey] = now;
+      }
+    } else {
+      delete state.known[id];
+      state.unknownAt[id] = now;
+    }
+  }
+
   // Conflict-free bidirectional state merge (PC <-> Mobile)
   function mergeStates(localRaw, remoteRaw) {
     const a = normalizeState(localRaw);
@@ -128,6 +156,26 @@
       if (mAt > 0) masteredAt[k] = mAt;
       if (uAt > 0) unmasteredAt[k] = uAt;
       if (mAt > uAt) mastered[k] = true;
+    });
+
+    // 1.5 Merge known / unknown words by latest timestamp
+    const allKnownKeys = new Set([
+      ...Object.keys(a.known),
+      ...Object.keys(b.known),
+      ...Object.keys(a.knownAt),
+      ...Object.keys(b.knownAt),
+      ...Object.keys(a.unknownAt),
+      ...Object.keys(b.unknownAt)
+    ]);
+    const known = {};
+    const knownAt = {};
+    const unknownAt = {};
+    allKnownKeys.forEach((k) => {
+      const kAt = Math.max(a.knownAt[k] || 0, b.knownAt[k] || 0);
+      const ukAt = Math.max(a.unknownAt[k] || 0, b.unknownAt[k] || 0);
+      if (kAt > 0) knownAt[k] = kAt;
+      if (ukAt > 0) unknownAt[k] = ukAt;
+      if (kAt > ukAt) known[k] = true;
     });
 
     // 2. Merge mistakes & explicit removals by timestamp
@@ -174,6 +222,9 @@
       mastered,
       masteredAt,
       unmasteredAt,
+      known,
+      knownAt,
+      unknownAt,
       mistakes,
       clearedMistakesAt,
       deviceStats,
@@ -367,15 +418,19 @@
     if (viewName === "dashboard") renderDashboard();
     if (viewName === "study") renderStudyList();
     if (viewName === "mistakes") renderMistakes();
+    if (viewName === "known") renderKnownList();
     if (viewName === "errata") renderErrata();
   }
 
   function updateTopStats() {
     const masteredCount = Object.keys(state.mastered).filter((k) => WORD_MAP[k]).length;
+    const knownCount = Object.keys(state.known).filter((k) => WORD_MAP[k]).length;
     $("#stat-mastered").textContent = masteredCount;
     $("#stat-total").textContent = ALL_WORDS.length;
     $("#stat-mistakes").textContent = state.mistakes.length;
     $("#nav-mistake-badge").textContent = state.mistakes.length;
+    const navKnown = $("#nav-known-badge");
+    if (navKnown) navKnown.textContent = knownCount;
     const bBadge = $("#bnav-mistake-badge");
     if (bBadge) {
       bBadge.textContent = state.mistakes.length > 99 ? "99+" : state.mistakes.length;
@@ -649,10 +704,16 @@
 
   function launchConfiguredQuiz() {
     const scope = $("#quiz-scope").value;
-    const wordPool = scope === "all" ? ALL_WORDS : ALL_WORDS.filter((w) => String(w.day) === scope);
+    const rawWordPool = scope === "all" ? ALL_WORDS : ALL_WORDS.filter((w) => String(w.day) === scope);
+    const wordPool = rawWordPool.filter((w) => !state.known[w.id]);
     const p5Pool = scope === "all" ? ALL_PART5 : ALL_PART5.filter((q) => String(q.day) === scope);
     const count = selectedCount;
     let questions = [];
+
+    if (selectedMode !== "part5" && selectedMode !== "mixed" && wordPool.length === 0) {
+      showToast("🎉 本范围词汇已全部加入熟词本！可在「熟词本」中移出后再刷。");
+      return;
+    }
 
     if (selectedMode === "part5") {
       const picked = shuffle(p5Pool).slice(0, Math.min(count, p5Pool.length));
@@ -664,11 +725,11 @@
       const pickedP5 = shuffle(p5Pool).slice(0, p5Count).map((q) => buildPart5Question(q));
       const pickedWords = shuffle(wordPool).slice(0, remain);
       const modesCycle = ["mc_en2cn", "mc_cn2en", "spelling", "dictation"];
-      const wordQs = pickedWords.map((w, i) => buildWordQuestion(w, modesCycle[i % modesCycle.length], wordPool));
+      const wordQs = pickedWords.map((w, i) => buildWordQuestion(w, modesCycle[i % modesCycle.length], rawWordPool));
       questions = shuffle(pickedP5.concat(wordQs));
     } else {
       const picked = shuffle(wordPool).slice(0, Math.min(count, wordPool.length));
-      questions = picked.map((w) => buildWordQuestion(w, selectedMode, wordPool));
+      questions = picked.map((w) => buildWordQuestion(w, selectedMode, rawWordPool));
     }
 
     startQuiz(questions, { mode: selectedMode, scope, isMistakeSession: false });
@@ -738,7 +799,10 @@
       card.innerHTML = `
         <div class="q-meta">
           <span class="q-type-tag">🔤 英译中单选 · Day ${q.day}</span>
-          <button class="btn btn-ghost btn-sm" id="btn-q-speak">🔊 朗读单词</button>
+          <div class="q-meta-actions">
+            <button class="btn btn-known btn-sm" id="btn-mark-known" title="加入熟词本，下次刷题不再出现">✅ 熟词</button>
+            <button class="btn btn-ghost btn-sm" id="btn-q-speak">🔊 朗读单词</button>
+          </div>
         </div>
         <div class="q-prompt">${escapeHtml(q.word.en)} <span class="vocab-pos">${escapeHtml(q.word.pos)}</span></div>
         <div class="q-sub">请选择该词/短语在托业考试中最准确的中文释义（可用键盘 A–D 或 1–4 快捷选择）</div>
@@ -760,6 +824,7 @@
           <button class="btn btn-primary hidden" id="btn-next-q">下一题 →</button>
         </div>
       `;
+      $("#btn-mark-known").addEventListener("click", () => handleMarkKnown(q));
       $("#btn-q-speak").addEventListener("click", () => speak(q.word.en));
       $("#btn-dont-know").addEventListener("click", () => handleDontKnow(q));
       bindOptionClicks(q);
@@ -767,7 +832,10 @@
       card.innerHTML = `
         <div class="q-meta">
           <span class="q-type-tag">🔁 中译英单选 · Day ${q.day}</span>
-          <span class="muted">词性提示：${escapeHtml(q.word.pos)}</span>
+          <div class="q-meta-actions">
+            <button class="btn btn-known btn-sm" id="btn-mark-known" title="加入熟词本，下次刷题不再出现">✅ 熟词</button>
+            <span class="muted">词性：${escapeHtml(q.word.pos)}</span>
+          </div>
         </div>
         <div class="q-prompt">${escapeHtml(q.word.cn)}</div>
         <div class="q-sub">请选择对应的托业高频英文表达</div>
@@ -789,6 +857,7 @@
           <button class="btn btn-primary hidden" id="btn-next-q">下一题 →</button>
         </div>
       `;
+      $("#btn-mark-known").addEventListener("click", () => handleMarkKnown(q));
       $("#btn-dont-know").addEventListener("click", () => handleDontKnow(q));
       bindOptionClicks(q);
     } else if (q.kind === "part5") {
@@ -828,7 +897,10 @@
       card.innerHTML = `
         <div class="q-meta">
           <span class="q-type-tag">${isDictation ? "🎧 听写盲拼模式" : "⌨️ 拼写默写模式"} · Day ${q.day}</span>
-          <span class="muted">词性：${escapeHtml(q.word.pos)} · ${lenTip}</span>
+          <div class="q-meta-actions">
+            <button class="btn btn-known btn-sm" id="btn-mark-known" title="加入熟词本，下次刷题不再出现">✅ 熟词</button>
+            <span class="muted">词性：${escapeHtml(q.word.pos)} · ${lenTip}</span>
+          </div>
         </div>
         <div class="audio-hero">
           <button class="audio-play-big" id="btn-spell-play">🔊 播放发音</button>
@@ -858,6 +930,7 @@
         </div>
       `;
 
+      $("#btn-mark-known").addEventListener("click", () => handleMarkKnown(q));
       $("#btn-spell-play").addEventListener("click", () => speak(q.word.en));
       $("#btn-spell-slow").addEventListener("click", () => speak(q.word.en, 0.75));
       if (isDictation) {
@@ -902,6 +975,28 @@
         handleMultipleChoiceAnswer(q, parseInt(btn.dataset.idx, 10));
       });
     });
+  }
+
+  function handleMarkKnown(q) {
+    if (!q || !q.word) return;
+    setWordKnown(q.word.id, true);
+    const wasAnswered = activeQuiz.answeredCurrent;
+    if (!wasAnswered) {
+      activeQuiz.answeredCurrent = true;
+      recordAnswerStat(true);
+      activeQuiz.correct += 1;
+    }
+    saveState();
+    showToast(`✅ 已加入熟词本：${q.word.en}（下次刷题不再出现）`);
+    if (!wasAnswered) {
+      goNextQuestion();
+    } else {
+      const mkBtn = $("#btn-mark-known");
+      if (mkBtn) {
+        mkBtn.disabled = true;
+        mkBtn.textContent = "✓ 已入熟词本";
+      }
+    }
   }
 
   function handleDontKnow(q) {
@@ -1204,6 +1299,59 @@
     startQuiz(shuffle(questions), { mode: "mistakes", scope: "all", isMistakeSession: true, mistakeMode: mode });
   }
 
+  // VIEW 4.5: KNOWN WORDS BOOK
+  function renderKnownList() {
+    const list = $("#known-list");
+    if (!list) return;
+    const keyword = ($("#known-search") && $("#known-search").value ? $("#known-search").value : "").trim().toLowerCase();
+    const knownWords = Object.keys(state.known)
+      .filter((id) => state.known[id] && WORD_MAP[id])
+      .map((id) => WORD_MAP[id])
+      .sort((a, b) => (state.knownAt[b.id] || 0) - (state.knownAt[a.id] || 0))
+      .filter((w) => {
+        if (!keyword) return true;
+        return w.en.toLowerCase().includes(keyword) || w.cn.toLowerCase().includes(keyword);
+      });
+
+    if (!knownWords.length) {
+      list.innerHTML = `<div class="empty-state">${
+        keyword ? "没有找到匹配的熟词。" : "熟词本还是空的。刷词时点击右上角「✅ 熟词」，即可把完全掌握的词收入这里，下次刷题不再出现。"
+      }</div>`;
+      return;
+    }
+
+    list.innerHTML = "";
+    knownWords.forEach((w) => {
+      const card = document.createElement("div");
+      card.className = "known-card";
+      card.innerHTML = `
+        <div>
+          <div><strong>${escapeHtml(w.en)}</strong> <span class="vocab-pos">${escapeHtml(w.pos)}</span> <span class="muted">· Day ${w.day}</span></div>
+          <div style="margin-top:4px;">${escapeHtml(w.cn)}</div>
+          <div class="muted" style="margin-top:2px;">💡 ${escapeHtml(w.tip)}</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm" data-speak="${escapeHtml(w.en)}">🔊 发音</button>
+          <button class="btn btn-ghost btn-sm" data-unknow="${w.id}">移出熟词本</button>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+
+    list.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speak(btn.dataset.speak));
+    });
+    list.querySelectorAll("[data-unknow]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.unknow;
+        setWordKnown(id, false);
+        saveState();
+        renderKnownList();
+        showToast("已移出熟词本，下次刷词会重新出现");
+      });
+    });
+  }
+
   // VIEW 5: ERRATA
   function renderErrata() {
     const tbody = $("#errata-tbody");
@@ -1300,6 +1448,22 @@
       }
     });
 
+    const knownSearch = $("#known-search");
+    if (knownSearch) knownSearch.addEventListener("input", renderKnownList);
+    const clearKnownBtn = $("#btn-clear-known");
+    if (clearKnownBtn) {
+      clearKnownBtn.addEventListener("click", () => {
+        const ids = Object.keys(state.known).filter((id) => state.known[id]);
+        if (!ids.length) return;
+        if (confirm(`确定清空熟词本里的全部 ${ids.length} 个词吗？清空后刷题时会重新出现这些词。`)) {
+          ids.forEach((id) => setWordKnown(id, false));
+          saveState();
+          renderKnownList();
+          showToast("已清空熟词本");
+        }
+      });
+    }
+
     $("#btn-continue-plan").addEventListener("click", () => {
       // Find first day with < 70% mastered
       const nextDay =
@@ -1359,6 +1523,7 @@
     if (activeSec.id === "view-dashboard") renderDashboard();
     else if (activeSec.id === "view-study") renderStudyList();
     else if (activeSec.id === "view-mistakes") renderMistakes();
+    else if (activeSec.id === "view-known") renderKnownList();
   }
 
   async function detectAndPullLan() {

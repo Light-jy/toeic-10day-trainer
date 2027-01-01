@@ -1,4 +1,4 @@
-const CACHE_NAME = "toeic-10day-v8";
+const CACHE_NAME = "toeic-10day-v9";
 const ASSETS = [
   "./",
   "./index.html",
