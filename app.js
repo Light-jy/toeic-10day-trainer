@@ -691,14 +691,16 @@
             </button>`
             )
             .join("")}
+          <button class="btn-dont-know" id="btn-dont-know">🤷 不认识这个词（加入错题本并跳下一题）</button>
         </div>
         <div id="q-feedback"></div>
         <div class="q-footer">
-          <span class="muted">快捷键：A/B/C/D 选择，Enter 下一题</span>
+          <span class="muted">快捷键：A/B/C/D 选择，X 或 5 不认识，Enter 下一题</span>
           <button class="btn btn-primary hidden" id="btn-next-q">下一题 →</button>
         </div>
       `;
       $("#btn-q-speak").addEventListener("click", () => speak(q.word.en));
+      $("#btn-dont-know").addEventListener("click", () => handleDontKnow(q));
       bindOptionClicks(q);
     } else if (q.kind === "mc_cn2en") {
       card.innerHTML = `
@@ -718,13 +720,15 @@
             </button>`
             )
             .join("")}
+          <button class="btn-dont-know" id="btn-dont-know">🤷 不认识这个词（加入错题本并跳下一题）</button>
         </div>
         <div id="q-feedback"></div>
         <div class="q-footer">
-          <span class="muted">快捷键：A/B/C/D 选择，Enter 下一题</span>
+          <span class="muted">快捷键：A/B/C/D 选择，X 或 5 不认识，Enter 下一题</span>
           <button class="btn btn-primary hidden" id="btn-next-q">下一题 →</button>
         </div>
       `;
+      $("#btn-dont-know").addEventListener("click", () => handleDontKnow(q));
       bindOptionClicks(q);
     } else if (q.kind === "part5") {
       const sentenceHtml = escapeHtml(q.p5.sentence).replace(
@@ -839,10 +843,25 @@
     });
   }
 
+  function handleDontKnow(q) {
+    if (activeQuiz.answeredCurrent) return;
+    activeQuiz.answeredCurrent = true;
+    recordAnswerStat(false);
+    activeQuiz.wrong += 1;
+    activeQuiz.wrongItems.push(q);
+    recordMistake(q);
+    saveState();
+    showToast(`已加入错题本：${q.word.en} — ${q.word.cn}`);
+    goNextQuestion();
+  }
+
   function handleMultipleChoiceAnswer(q, chosenIdx) {
     activeQuiz.answeredCurrent = true;
     const isCorrect = chosenIdx === q.answerIndex;
     recordAnswerStat(isCorrect);
+
+    const dkBtn = $("#btn-dont-know");
+    if (dkBtn) dkBtn.disabled = true;
 
     $$("#question-card .option-btn").forEach((btn, idx) => {
       btn.disabled = true;
@@ -1121,8 +1140,14 @@
     }
 
     if (!isInputFocused && !activeQuiz.answeredCurrent && (q.kind === "mc_en2cn" || q.kind === "mc_cn2en" || q.kind === "part5")) {
+      const k = e.key.toLowerCase();
+      if ((k === "x" || k === "5") && (q.kind === "mc_en2cn" || q.kind === "mc_cn2en")) {
+        e.preventDefault();
+        handleDontKnow(q);
+        return;
+      }
       const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
-      const idx = map[e.key.toLowerCase()];
+      const idx = map[k];
       if (idx !== undefined && idx < q.options.length) {
         e.preventDefault();
         handleMultipleChoiceAnswer(q, idx);
