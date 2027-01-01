@@ -70,7 +70,15 @@ window.TOEIC_DATA.days.push({
     { id: "d7_63", en: "summary", pos: "n.", cn: "总结，摘要", tip: "搭配 executive summary（报告内容提要）；动词 summarize" },
     { id: "d7_64", en: "billing department", pos: "n.", cn: "开票部门，账务结算部", tip: "公司常见部门对：billing / shipping / housekeeping department" },
     { id: "d7_65", en: "shipping department", pos: "n.", cn: "运输发货部门", tip: "处理包裹派送与运单追踪的部门" },
-    { id: "d7_66", en: "housekeeping department", pos: "n.", cn: "客房保洁部，内务管理部", tip: "酒店与物业常见部门名称" }
+    { id: "d7_66", en: "housekeeping department", pos: "n.", cn: "客房保洁部，内务管理部", tip: "酒店与物业常见部门名称" },
+    { id: "d7_67", en: "annual", pos: "adj.", cn: "年度的，每年的", tip: "副词 annually；搭配 annual conference/budget/review" },
+    { id: "d7_68", en: "anniversary", pos: "n.", cn: "周年纪念日", tip: "搭配 company's 20th anniversary（公司二十周年庆）" },
+    { id: "d7_69", en: "corporate", pos: "adj.", cn: "公司的，法人的，企业的", tip: "搭配 corporate culture/image/headquarters（企业文化/形象/总部）" },
+    { id: "d7_70", en: "demonstrate", pos: "v.", cn: "证明，演示，示范", tip: "名词 demonstration；产品发布会常考 demonstrate how it works" },
+    { id: "d7_71", en: "exception", pos: "n.", cn: "例外，除外情况", tip: "搭配 without exception（无一例外）、with the exception of（除……之外）" },
+    { id: "d7_72", en: "remind", pos: "v.", cn: "提醒，使想起", tip: "固定搭配：remind sb. to do sth. / remind sb. of sth." },
+    { id: "d7_73", en: "register", pos: "v./n.", cn: "注册，登记；登记簿", tip: "名词 registration；搭配 register for a workshop/conference" },
+    { id: "d7_74", en: "reference", pos: "n.", cn: "参考；推荐人，证明人；编号", tip: "多义词！搭配 reference number（参考号）、for your reference（供参考）" }
   ],
   part5: [
     {

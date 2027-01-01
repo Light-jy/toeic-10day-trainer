@@ -72,7 +72,17 @@ window.TOEIC_DATA.days.push({
     { id: "d6_65", en: "depletion", pos: "n.", cn: "损耗，枯竭", tip: "搭配 resource/ozone depletion（资源枯竭/臭氧层损耗）" },
     { id: "d6_66", en: "waste disposal", pos: "n.", cn: "垃圾处理，废物处置", tip: "搭配 recycling（回收利用）、reuse（再利用）" },
     { id: "d6_67", en: "disposable", pos: "adj.", cn: "一次性的，用后即弃的", tip: "搭配 disposable cups/gloves（一次性杯子/手套）；区别于 disposable income" },
-    { id: "d6_68", en: "conserve", pos: "v.", cn: "节约，保护（水电/能源）", tip: "节能备忘录高频：conserve energy/water（节约能源/水资源）" }
+    { id: "d6_68", en: "conserve", pos: "v.", cn: "节约，保护（水电/能源）", tip: "节能备忘录高频：conserve energy/water（节约能源/水资源）" },
+    { id: "d6_69", en: "maintenance department", pos: "n.", cn: "维修部，设备维护部门", tip: "大楼报修通知联系部门" },
+    { id: "d6_70", en: "construction manager", pos: "n.", cn: "施工经理，工程项目经理", tip: "建筑翻新与工程调度高频岗位" },
+    { id: "d6_71", en: "generator", pos: "n.", cn: "发电机，发生器", tip: "搭配 backup/emergency generator（备用/应急发电机）" },
+    { id: "d6_72", en: "install", pos: "v.", cn: "安装，装设（软件/设备）", tip: "名词 installation；搭配 install new software/equipment" },
+    { id: "d6_73", en: "greenhouse effect", pos: "n.", cn: "温室效应", tip: "环保与气候报道高频词", errata: "原书 P8 简写误作 green effect，标准英文为 greenhouse effect" },
+    { id: "d6_74", en: "pollute", pos: "v.", cn: "污染，弄脏", tip: "名词 pollution（污染）、pollutant（污染物）" },
+    { id: "d6_75", en: "reuse", pos: "v./n.", cn: "再利用，重复使用", tip: "环保三 R 原则：reduce（减量）、reuse（复用）、recycle（回收）" },
+    { id: "d6_76", en: "recycling", pos: "n./adj.", cn: "回收利用；可回收的", tip: "搭配 recycling bin/center（可回收垃圾桶/回收中心）" },
+    { id: "d6_77", en: "washer", pos: "n.", cn: "（五金）垫圈；洗衣机", tip: "原书表格中与 wrench（扳手）并列，特指水管五金“垫圈”" },
+    { id: "d6_78", en: "consumption", pos: "n.", cn: "消费，消耗量", tip: "动词 consume；搭配 energy/fuel consumption（能耗/油耗）" }
   ],
   part5: [
     {

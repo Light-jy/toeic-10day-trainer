@@ -70,7 +70,15 @@ window.TOEIC_DATA.days.push({
     { id: "d2_63", en: "emerging market", pos: "n.", cn: "新兴市场", tip: "指高速成长的发展中市场，常与 overseas market 并列" },
     { id: "d2_64", en: "domestic market", pos: "n.", cn: "国内市场", tip: "反义词 overseas/international market（海外/国际市场）" },
     { id: "d2_65", en: "overseas market", pos: "n.", cn: "海外市场", tip: "搭配 expand into overseas markets（拓展海外市场）" },
-    { id: "d2_66", en: "market climate", pos: "n.", cn: "市场环境，市场氛围", tip: "同义词 business environment / economic climate" }
+    { id: "d2_66", en: "market climate", pos: "n.", cn: "市场环境，市场氛围", tip: "同义词 business environment / economic climate" },
+    { id: "d2_67", en: "bureau", pos: "n.", cn: "局，办事处，机构", tip: "常见搭配 travel/information/news bureau（旅游局/咨询处/新闻社）" },
+    { id: "d2_68", en: "business line", pos: "n.", cn: "业务种类，业务线", tip: "企业多板块经营汇报高频词" },
+    { id: "d2_69", en: "division", pos: "n.", cn: "部门，事业部，分部", tip: "大公司一级部门常用 division（如 finance/production/R&D division）" },
+    { id: "d2_70", en: "finance division", pos: "n.", cn: "财务部，金融部", tip: "负责预算、资金调度与投融资的部门" },
+    { id: "d2_71", en: "international division", pos: "n.", cn: "国际业务部", tip: "跨国企业负责海外拓展的事业部" },
+    { id: "d2_72", en: "loan department", pos: "n.", cn: "贷款部，信贷部门", tip: "银行与金融机构常见部门名称" },
+    { id: "d2_73", en: "R&D division", pos: "n.", cn: "研发部门（Research & Development）", tip: "负责新产品研发与技术突破的核心部门" },
+    { id: "d2_74", en: "venture business", pos: "n.", cn: "风险投资企业，新兴创业公司", tip: "常与 start-up / venture capital（风投）一同出现" }
   ],
   part5: [
     {

@@ -68,7 +68,11 @@ window.TOEIC_DATA.days.push({
     { id: "d9_61", en: "courtesy", pos: "n.", cn: "礼貌，谦恭；免费提供的服务", tip: "熟词僻义！搭配 courtesy shuttle/bus（酒店免费接驳车）" },
     { id: "d9_62", en: "get along with", pos: "phr.", cn: "与……相处融洽", tip: "职场人际沟通听力高频短语" },
     { id: "d9_63", en: "sincere", pos: "adj.", cn: "真诚的，诚挚的", tip: "商务书信结尾常见 Sincerely yours；搭配 sincere apology（诚挚的歉意）" },
-    { id: "d9_64", en: "apology", pos: "n.", cn: "道歉，致歉", tip: "动词 apologize；搭配 offer/accept an apology" }
+    { id: "d9_64", en: "apology", pos: "n.", cn: "道歉，致歉", tip: "动词 apologize；搭配 offer/accept an apology" },
+    { id: "d9_65", en: "leisure activity", pos: "n.", cn: "休闲活动，娱乐活动", tip: "同义词 recreational activity / pastime" },
+    { id: "d9_66", en: "apologize", pos: "v.", cn: "道歉，认错", tip: "搭配 apologize to sb. for sth.（因某事向某人道歉）" },
+    { id: "d9_67", en: "interrupt", pos: "v.", cn: "中断，打断，打扰", tip: "名词 interruption；通知常写：without interrupting daily operations" },
+    { id: "d9_68", en: "absent", pos: "adj.", cn: "缺席的，不在场的", tip: "搭配 be absent from（缺席……）；名词 absence" }
   ],
   part5: [
     {

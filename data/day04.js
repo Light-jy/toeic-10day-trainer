@@ -70,7 +70,15 @@ window.TOEIC_DATA.days.push({
     { id: "d4_63", en: "written permission", pos: "n.", cn: "书面许可，书面批准", tip: "合规与版权条款高频：without prior written permission" },
     { id: "d4_64", en: "fine", pos: "n./v.", cn: "罚金，罚款；对……处以罚款", tip: "熟词僻义！违规停车或图书逾期常考 pay a fine" },
     { id: "d4_65", en: "dues", pos: "n.", cn: "会费，应缴费用（常作复数）", tip: "原书单数写 due（会费），实际托业多考 membership dues（会员费）" },
-    { id: "d4_66", en: "billing information", pos: "n.", cn: "账单信息，付款结算信息", tip: "网购与会员续费表格高频项" }
+    { id: "d4_66", en: "billing information", pos: "n.", cn: "账单信息，付款结算信息", tip: "网购与会员续费表格高频项" },
+    { id: "d4_67", en: "auction", pos: "n./v.", cn: "拍卖；公开竞拍", tip: "搭配 charity/online auction（慈善/线上拍卖）" },
+    { id: "d4_68", en: "supplier", pos: "n.", cn: "供应商，供货商", tip: "同义词 vendor；动词 supply（供应）" },
+    { id: "d4_69", en: "approve", pos: "v.", cn: "批准，核准，通过", tip: "及物动词直接接宾语：approve a budget/proposal（批准预算/提案）" },
+    { id: "d4_70", en: "restrict", pos: "v.", cn: "限制，约束，限定", tip: "名词 restriction；搭配 restricted area（限制进入区域）" },
+    { id: "d4_71", en: "negotiate", pos: "v.", cn: "协商，谈判，磋商", tip: "搭配 negotiate a contract/salary（谈合同/谈薪资）" },
+    { id: "d4_72", en: "propose", pos: "v.", cn: "提议，建议，提出方案", tip: "名词 proposal（提案）；搭配 propose a new policy" },
+    { id: "d4_73", en: "proceeding", pos: "n.", cn: "进程，诉讼程序；会议记录（常用复数）", tip: "搭配 legal proceedings（法律诉讼）、conference proceedings（会议论文集）" },
+    { id: "d4_74", en: "confirmation", pos: "n.", cn: "确认，确认函，证实", tip: "搭配 confirmation number/email（确认号/确认邮件）" }
   ],
   part5: [
     {

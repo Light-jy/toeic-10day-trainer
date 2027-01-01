@@ -70,7 +70,15 @@ window.TOEIC_DATA.days.push({
     { id: "d1_63", en: "handout", pos: "n.", cn: "（会议/培训）分发材料，讲义", tip: "会议听力高频词：distribute/pass out handouts" },
     { id: "d1_64", en: "minutes", pos: "n.", cn: "会议记录，会议纪要（必用复数）", tip: "托业熟词僻义 TOP 10！搭配 take the minutes（做会议记录）" },
     { id: "d1_65", en: "reschedule", pos: "v.", cn: "重新安排日程，改期", tip: "搭配 reschedule an appointment/interview for next Tuesday" },
-    { id: "d1_66", en: "call off", pos: "phr.", cn: "取消（会议/活动）", tip: "同义词 cancel；注意与 put off（推迟）区分！" }
+    { id: "d1_66", en: "call off", pos: "phr.", cn: "取消（会议/活动）", tip: "同义词 cancel；注意与 put off（推迟）区分！" },
+    { id: "d1_67", en: "certificate", pos: "n.", cn: "证书，资格证明", tip: "搭配 completion/training certificate（结业/培训证书）" },
+    { id: "d1_68", en: "compensation", pos: "n.", cn: "薪酬，报酬；补偿，赔偿金", tip: "动词 compensate；搭配 compensation package（薪酬福利包）" },
+    { id: "d1_69", en: "graduate", pos: "n./v.", cn: "毕业生，研究生；毕业", tip: "搭配 college graduate（大学毕业生）、graduate from" },
+    { id: "d1_70", en: "resume", pos: "n.", cn: "简历，履历（常作 résumé）", tip: "求职必考词，同义词 CV (curriculum vitae)；作动词意为“重新开始”" },
+    { id: "d1_71", en: "associate", pos: "n./v.", cn: "同事，合伙人；联系，联想", tip: "职场头衔常见 sales associate（销售专员）、associate director（副总监）" },
+    { id: "d1_72", en: "personnel department", pos: "n.", cn: "人事部", tip: "等同于 human resources department (HR)" },
+    { id: "d1_73", en: "tutor", pos: "n./v.", cn: "私人教师，辅导员；辅导", tip: "培训、语言学校与社区公告高频词" },
+    { id: "d1_74", en: "assistant", pos: "n./adj.", cn: "助手，助理；辅助的", tip: "搭配 administrative/executive assistant（行政/高管助理）" }
   ],
   part5: [
     {

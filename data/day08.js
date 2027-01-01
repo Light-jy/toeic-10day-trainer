@@ -68,7 +68,13 @@ window.TOEIC_DATA.days.push({
     { id: "d8_61", en: "identification", pos: "n.", cn: "身份证明，证件（简写 ID）", tip: "机场值机与访客登记必考：photo identification（带照片的证件）" },
     { id: "d8_62", en: "power usage", pos: "n.", cn: "用电量，电力消耗", tip: "水电账单表格常见项，常与 power company / water company 同现" },
     { id: "d8_63", en: "service fee", pos: "n.", cn: "服务费，手续费", tip: "票务预订、银行与快递表格常见费用项" },
-    { id: "d8_64", en: "ahead", pos: "adv.", cn: "提前，在前面", tip: "搭配 book/plan ahead（提前预订/规划）" }
+    { id: "d8_64", en: "ahead", pos: "adv.", cn: "提前，在前面", tip: "搭配 book/plan ahead（提前预订/规划）" },
+    { id: "d8_65", en: "available", pos: "adj.", cn: "可用的，有空的，可买到的", tip: "托业全卷最高频形容词之一：available online/upon request" },
+    { id: "d8_66", en: "explore", pos: "v.", cn: "探索，考察，探讨（可能性）", tip: "搭配 explore new markets/options（开拓新市场/探索新方案）" },
+    { id: "d8_67", en: "domestic", pos: "adj.", cn: "国内的，本国的；家用的", tip: "搭配 domestic flight（国内航班），反义词 international" },
+    { id: "d8_68", en: "stand", pos: "n.", cn: "小卖店，摊位，展台", tip: "如 newsstand（报摊）、concession stand（零食摊）、taxi stand（出租车站）" },
+    { id: "d8_69", en: "upcoming", pos: "adj.", cn: "即将到来的", tip: "通知与邮件必考：upcoming event/conference/deadline" },
+    { id: "d8_70", en: "convenience", pos: "n.", cn: "便利，方便", tip: "黄金结尾句：at your earliest convenience（请尽早方便时回复）" }
   ],
   part5: [
     {

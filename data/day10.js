@@ -74,7 +74,16 @@ window.TOEIC_DATA.days.push({
     { id: "d10_67", en: "recur", pos: "v.", cn: "再次发生，重现", tip: "名词 recurrence；客服与维修邮件常写：to prevent the issue from recurring" },
     { id: "d10_68", en: "stabilize", pos: "v.", cn: "使稳定，趋于平稳", tip: "经济报道高频：prices have begun to stabilize" },
     { id: "d10_69", en: "range from", pos: "phr.", cn: "在……到……范围内变化", tip: "固定结构 range from A to B（从 A 到 B 不等）" },
-    { id: "d10_70", en: "as usual", pos: "phr.", cn: "像往常一样，照例", tip: "日程变更通知常用：Classes will resume as usual on Monday." }
+    { id: "d10_70", en: "as usual", pos: "phr.", cn: "像往常一样，照例", tip: "日程变更通知常用：Classes will resume as usual on Monday." },
+    { id: "d10_71", en: "assess", pos: "v.", cn: "评估，评定，估算", tip: "名词 assessment；同义词 evaluate（assess the risk/damage）" },
+    { id: "d10_72", en: "significant", pos: "adj.", cn: "相当重要的，显著的，大幅的", tip: "副词 significantly；搭配 a significant increase/improvement" },
+    { id: "d10_73", en: "temporarily", pos: "adv.", cn: "临时地，暂时地", tip: "公告高频：temporarily closed for maintenance（因维护暂时关闭）" },
+    { id: "d10_74", en: "overall", pos: "adj./adv.", cn: "整体的，全面的；总体上", tip: "搭配 overall performance/satisfaction（整体表现/总体满意度）" },
+    { id: "d10_75", en: "originate", pos: "v.", cn: "发源，起源于，开创", tip: "搭配 originate in/from（起源于……）；名词 origin" },
+    { id: "d10_76", en: "remaining", pos: "adj.", cn: "剩余的，剩下的", tip: "搭配 the remaining balance/seats（剩余尾款/剩余座位）" },
+    { id: "d10_77", en: "assume", pos: "v.", cn: "假设，假定；承担（职位/职责）", tip: "职场熟词僻义：assume office / assume responsibility（就职/承担责任）" },
+    { id: "d10_78", en: "brief", pos: "adj./v.", cn: "简短的，简要的；作简报", tip: "搭配 a brief summary（简短摘要）、brief the team（向团队通报情况）" },
+    { id: "d10_79", en: "promptly", pos: "adv.", cn: "迅速地，及时地，准时地", tip: "搭配 respond/deliver promptly；The seminar will begin promptly at 9:00." }
   ],
   part5: [
     {

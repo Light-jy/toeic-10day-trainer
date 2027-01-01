@@ -72,7 +72,18 @@ window.TOEIC_DATA.days.push({
     { id: "d5_65", en: "sales figures", pos: "n.", cn: "销售数据，销售额", tip: "季度业绩汇报高频词" },
     { id: "d5_66", en: "marketable", pos: "adj.", cn: "有销路的，适于销售的", tip: "搭配 marketable skills/products（有市场竞争力的技能/适销产品）" },
     { id: "d5_67", en: "mass marketing", pos: "n.", cn: "大众营销，大规模市场推销", tip: "对比 niche marketing（细分/利基营销）" },
-    { id: "d5_68", en: "concession stand", pos: "n.", cn: "（影院/场馆内）特许零食摊位", tip: "体育场馆、剧院、展会通知常见词" }
+    { id: "d5_68", en: "concession stand", pos: "n.", cn: "（影院/场馆内）特许零食摊位", tip: "体育场馆、剧院、展会通知常见词" },
+    { id: "d5_69", en: "brand new", pos: "adj.", cn: "崭新的，全新的", tip: "广告促销高频词（作定语常加连字符 brand-new）" },
+    { id: "d5_70", en: "in highest demand", pos: "phr.", cn: "需求最大的，最抢手的", tip: "同族表达 in high/great demand（供不应求/广受欢迎）" },
+    { id: "d5_71", en: "market price", pos: "n.", cn: "市价，市场价格", tip: "买卖合同与报价单高频基准价词" },
+    { id: "d5_72", en: "market research", pos: "n.", cn: "市场调查，市场调研", tip: "搭配 conduct market research（开展市场调研）" },
+    { id: "d5_73", en: "market share", pos: "n.", cn: "市场占有率，市场份额", tip: "搭配 gain/expand/capture market share（抢占/扩大市场份额）" },
+    { id: "d5_74", en: "on the market", pos: "phr.", cn: "正在销售中，已上市的", tip: "新品上市或房产出售高频：put a product/house on the market" },
+    { id: "d5_75", en: "outlet", pos: "n.", cn: "品牌折扣店，销售网点；电源插座", tip: "一词多义！商业考 retail outlet（零售门店/奥特莱斯），办公考 power outlet（插座）" },
+    { id: "d5_76", en: "sales promotion", pos: "n.", cn: "促销活动，推销", tip: "营销部拉动销量的常见手段" },
+    { id: "d5_77", en: "sales tactics", pos: "n.", cn: "销售策略，推销技巧", tip: "指具体的促单与销售战术手法" },
+    { id: "d5_78", en: "sales territory", pos: "n.", cn: "销售区域，负责片区", tip: "销售代表分工高频词" },
+    { id: "d5_79", en: "sales representative", pos: "n.", cn: "销售代表，业务员（简写 sales rep）", tip: "托业听力与邮件高频职业称呼" }
   ],
   part5: [
     {
