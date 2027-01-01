@@ -52,7 +52,25 @@ window.TOEIC_DATA.days.push({
     { id: "d7_45", en: "allegedly", pos: "adv.", cn: "据称，据指控", tip: "新闻报道严谨用语，表示尚未法庭定论的说法" },
     { id: "d7_46", en: "plaintiff", pos: "n.", cn: "原告，起诉人", tip: "法务广播新闻常与 defendant（被告）成对出现" },
     { id: "d7_47", en: "casualty", pos: "n.", cn: "伤亡人员，受害者", tip: "灾害或事故新闻高频词" },
-    { id: "d7_48", en: "resume talks", pos: "phr.", cn: "恢复会谈，重启谈判", tip: "动词 resume 读作 /rɪˈzuːm/（重新开始），区别于名词 résumé（简历）" }
+    { id: "d7_48", en: "resume talks", pos: "phr.", cn: "恢复会谈，重启谈判", tip: "动词 resume 读作 /rɪˈzuːm/（重新开始），区别于名词 résumé（简历）" },
+    { id: "d7_49", en: "brochure", pos: "n.", cn: "宣传小册子，产品手册", tip: "搭配 travel/product brochure（旅游/产品宣传册）" },
+    { id: "d7_50", en: "letterhead", pos: "n.", cn: "（公司）抬头信纸，信头", tip: "正式证明信常要求：printed on official company letterhead" },
+    { id: "d7_51", en: "annual report", pos: "n.", cn: "年度报告，年报", tip: "上市公司与机构每年发布的业绩总结报告" },
+    { id: "d7_52", en: "circulation", pos: "n.", cn: "（报刊）发行量；流通，循环", tip: "媒体报道高频：a daily circulation of 500,000 copies" },
+    { id: "d7_53", en: "circulation desk", pos: "n.", cn: "（图书馆）借还书前台", tip: "原书备忘录高频场景词，常与 library card（借阅卡）同现" },
+    { id: "d7_54", en: "designated", pos: "adj.", cn: "指定的，专门划定的", tip: "托业公告必考词：designated parking/smoking area（指定停车/吸烟区）" },
+    { id: "d7_55", en: "authorized user", pos: "n.", cn: "授权用户，认证用户", tip: "IT 与安全通知常用表达" },
+    { id: "d7_56", en: "reminder", pos: "n.", cn: "提醒物，提示通知", tip: "邮件主题高频：Friendly reminder / Payment reminder" },
+    { id: "d7_57", en: "issue", pos: "n./v.", cn: "问题；期刊号；正式发布/签发", tip: "一词多义！动词常考 issue a refund/badge/statement（退款/发证/发声明）" },
+    { id: "d7_58", en: "address", pos: "v.", cn: "处理，解决（问题）；向……发表演讲", tip: "托业高频熟词僻义！搭配 address customer concerns/the issue" },
+    { id: "d7_59", en: "rest assured", pos: "phr.", cn: "请放心，确信无疑", tip: "道歉信与客服邮件金句：Rest assured that your order will arrive on time." },
+    { id: "d7_60", en: "miscommunicate", pos: "v.", cn: "错误传达，沟通失误", tip: "名词 miscommunication（沟通误会）" },
+    { id: "d7_61", en: "omit", pos: "v.", cn: "省略，遗漏，删去", tip: "名词 omission；校对或表格填错时常见：accidentally omitted" },
+    { id: "d7_62", en: "publisher", pos: "n.", cn: "出版社，出版商", tip: "动词 publish（出版）；名词 publication（出版物）" },
+    { id: "d7_63", en: "summary", pos: "n.", cn: "总结，摘要", tip: "搭配 executive summary（报告内容提要）；动词 summarize" },
+    { id: "d7_64", en: "billing department", pos: "n.", cn: "开票部门，账务结算部", tip: "公司常见部门对：billing / shipping / housekeeping department" },
+    { id: "d7_65", en: "shipping department", pos: "n.", cn: "运输发货部门", tip: "处理包裹派送与运单追踪的部门" },
+    { id: "d7_66", en: "housekeeping department", pos: "n.", cn: "客房保洁部，内务管理部", tip: "酒店与物业常见部门名称" }
   ],
   part5: [
     {
@@ -162,6 +180,33 @@ window.TOEIC_DATA.days.push({
       tag: "图表对比逻辑",
       explain: "去年低迷 vs 今年春季稳步攀升，构成鲜明对比，选 In contrast to（与……相反）。",
       translation: "与去年的低迷表现形成对比，欧洲分部的销售额在整个春季稳步攀升。"
+    },
+    {
+      id: "d7_p5_13",
+      sentence: "Visitors must park their cars only in the _______ spaces marked with blue signs behind the main building.",
+      options: ["designated", "confidential", "legible", "provisional"],
+      answer: 0,
+      tag: "公告高频词",
+      explain: "designated spaces 意为“指定的车位/区域”，是托业停车场与办公楼通知的高频搭配。",
+      translation: "访客必须仅将车辆停放在主楼后方标有蓝色指示牌的指定车位内。"
+    },
+    {
+      id: "d7_p5_14",
+      sentence: "A special task force has been formed to _______ the customer complaints regarding delayed holiday deliveries.",
+      options: ["address", "omit", "enclose", "broadcast"],
+      answer: 0,
+      tag: "熟词僻义",
+      explain: "address 作动词意为“处理、解决（问题/投诉）”，address complaints 是商务书信经典动宾搭配。",
+      translation: "公司已成立专项工作组，专门处理客户关于假日配送延误的投诉。"
+    },
+    {
+      id: "d7_p5_15",
+      sentence: "Please _______ that our technical team is working around the clock to restore your internet service.",
+      options: ["rest assured", "take a poll", "resume talks", "register a drop"],
+      answer: 0,
+      tag: "客服邮件金句",
+      explain: "Please rest assured that... 意为“请放心……”，用于安抚客户情绪。",
+      translation: "请放心，我们的技术团队正在日以继夜地工作以恢复您的网络服务。"
     }
   ]
 });

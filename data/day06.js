@@ -52,7 +52,27 @@ window.TOEIC_DATA.days.push({
     { id: "d6_45", en: "spreadsheet", pos: "n.", cn: "电子表格软件（如 Excel）", tip: "办公软件高频词，常与 database（数据库）同现" },
     { id: "d6_46", en: "modem", pos: "n.", cn: "调制解调器（猫）", tip: "网络接入设备", errata: "原文档 P19 误拼为 modern（现代的）" },
     { id: "d6_47", en: "peripheral", pos: "n./adj.", cn: "电脑外设；外围的", tip: "如键盘、打印机、扫描仪（scanner）等外围设备" },
-    { id: "d6_48", en: "up-to-date", pos: "adj.", cn: "最新的，现代的", tip: "搭配 keep records up-to-date（保持记录最新）" }
+    { id: "d6_48", en: "up-to-date", pos: "adj.", cn: "最新的，现代的", tip: "搭配 keep records up-to-date（保持记录最新）" },
+    { id: "d6_49", en: "out of order", pos: "phr.", cn: "出故障的，失灵的", tip: "托业办公与电梯/打印通知超高频：The copier on the 3rd floor is out of order." },
+    { id: "d6_50", en: "thermostat", pos: "n.", cn: "温度调节器，恒温器", tip: "大楼空调维修与节能备忘录高频词" },
+    { id: "d6_51", en: "ventilation", pos: "n.", cn: "通风，空气流通系统", tip: "搭配 ventilation system（通风系统）、poor ventilation" },
+    { id: "d6_52", en: "light fixture", pos: "n.", cn: "照明灯具，固定照明装置", tip: "物业与翻修通知常见词：replace old light fixtures" },
+    { id: "d6_53", en: "electrical wiring", pos: "n.", cn: "电力布线，电路架线", tip: "安全检查与翻新公告高频词" },
+    { id: "d6_54", en: "caulk", pos: "n./v.", cn: "密封剂，填缝料；填缝密封", tip: "门窗防水维护材料" },
+    { id: "d6_55", en: "wrench", pos: "n.", cn: "扳手", tip: "常与 washer（垫圈）、maintenance department（维修部）同现" },
+    { id: "d6_56", en: "routine inspection", pos: "n.", cn: "例行检查，日常安全巡检", tip: "工厂、消防及大楼公告高频搭配" },
+    { id: "d6_57", en: "contaminate", pos: "v.", cn: "污染，弄脏（水源/食品）", tip: "环保报道高频词，名词 contamination" },
+    { id: "d6_58", en: "pollutant", pos: "n.", cn: "污染物", tip: "动词 pollute（污染），名词 pollution（污染）" },
+    { id: "d6_59", en: "emit", pos: "v.", cn: "排放，发出（气体/光线/热量）", tip: "名词 emission；搭配 carbon emissions（碳排放）" },
+    { id: "d6_60", en: "hazardous", pos: "adj.", cn: "危险的，有害的", tip: "搭配 hazardous waste/materials（危险废物/有害物质）" },
+    { id: "d6_61", en: "toxic", pos: "adj.", cn: "有毒的", tip: "搭配 toxic chemicals/fumes（有毒化学品/烟雾）" },
+    { id: "d6_62", en: "lethal", pos: "adj.", cn: "致命的", tip: "环保与安全警示报道中的强程度形容词" },
+    { id: "d6_63", en: "oil-spill", pos: "n.", cn: "漏油事故，石油泄漏", tip: "常写作 oil spill，海洋环保新闻高频词" },
+    { id: "d6_64", en: "acid rain", pos: "n.", cn: "酸雨", tip: "环境污染报道经典词汇，常与 greenhouse effect（温室效应）并列" },
+    { id: "d6_65", en: "depletion", pos: "n.", cn: "损耗，枯竭", tip: "搭配 resource/ozone depletion（资源枯竭/臭氧层损耗）" },
+    { id: "d6_66", en: "waste disposal", pos: "n.", cn: "垃圾处理，废物处置", tip: "搭配 recycling（回收利用）、reuse（再利用）" },
+    { id: "d6_67", en: "disposable", pos: "adj.", cn: "一次性的，用后即弃的", tip: "搭配 disposable cups/gloves（一次性杯子/手套）；区别于 disposable income" },
+    { id: "d6_68", en: "conserve", pos: "v.", cn: "节约，保护（水电/能源）", tip: "节能备忘录高频：conserve energy/water（节约能源/水资源）" }
   ],
   part5: [
     {
@@ -162,6 +182,33 @@ window.TOEIC_DATA.days.push({
       tag: "固定搭配",
       explain: "operate at full capacity 意为“满负荷运转”，常用于生产与产能通知。",
       translation: "该工厂目前正满负荷运转，以完成激增的假日订单。"
+    },
+    {
+      id: "d6_p5_13",
+      sentence: "Please use the south elevator until further notice, as the north elevator is temporarily _______ for cable repairs.",
+      options: ["out of order", "up-to-date", "in-house", "hands-on"],
+      answer: 0,
+      tag: "物业维修短语",
+      explain: "北电梯因缆绳维修暂时“出故障/停用”，固定用 out of order。",
+      translation: "在另行通知前请使用南侧电梯，北侧电梯因缆绳维修暂时停用。"
+    },
+    {
+      id: "d6_p5_14",
+      sentence: "To help _______ electricity during peak summer afternoons, employees are reminded not to set office thermostats below 24 degrees.",
+      options: ["conserve", "contaminate", "emit", "malfunction"],
+      answer: 0,
+      tag: "环保节能动词",
+      explain: "不把恒温器调低于 24 度是为了“节约（conserve）”用电。",
+      translation: "为了在夏季午后用电高峰期节约电力，提醒各位员工不要将办公室恒温器调至 24 度以下。"
+    },
+    {
+      id: "d6_p5_15",
+      sentence: "Factory workers must wear protective masks whenever handling _______ chemicals in the storage wing.",
+      options: ["hazardous", "disposable", "portable", "compatible"],
+      answer: 0,
+      tag: "工业安全词",
+      explain: "需要佩戴防护口罩说明所接触的化学品是“危险/有害的”，选 hazardous。",
+      translation: "工厂员工在仓储区搬运危险化学品时，必须始终佩戴防护口罩。"
     }
   ]
 });

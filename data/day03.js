@@ -52,7 +52,29 @@ window.TOEIC_DATA.days.push({
     { id: "d3_45", en: "hamper", pos: "v.", cn: "阻碍，妨碍，抑制", tip: "搭配 hamper economic growth（阻碍经济增长）" },
     { id: "d3_46", en: "dearth of", pos: "phr.", cn: "缺乏，不足", tip: "正式书面语，等同于 lack/shortage of", errata: "原文档 P4 误拼为 death of" },
     { id: "d3_47", en: "undervalue", pos: "v.", cn: "低估价值，轻视", tip: "反义词 overvalue（高估）" },
-    { id: "d3_48", en: "checking account", pos: "n.", cn: "活期支票存款账户", tip: "日常银行场景常与 savings account（储蓄账户）、bank account balance（余额）并列" }
+    { id: "d3_48", en: "checking account", pos: "n.", cn: "活期支票存款账户", tip: "日常银行场景常与 savings account（储蓄账户）、bank account balance（余额）并列" },
+    { id: "d3_49", en: "in the black", pos: "phr.", cn: "盈利，有盈余（财务顺差）", tip: "托业财报必考习语！传统账本用黑墨水记盈利，反义为 in the red" },
+    { id: "d3_50", en: "in the red", pos: "phr.", cn: "亏损，出现赤字", tip: "搭配 operate in the red（亏损运营）；传统账本用红墨水记赤字" },
+    { id: "d3_51", en: "bookkeeping", pos: "n.", cn: "记账，簿记工作", tip: "指日常财务流水记录，常与 accounting（会计核算）同现" },
+    { id: "d3_52", en: "cash flow", pos: "n.", cn: "现金流", tip: "搭配 steady/positive cash flow（稳定/正向现金流）" },
+    { id: "d3_53", en: "net income", pos: "n.", cn: "净利润，净收入", tip: "扣除税费与成本后的净收益，同义词 bottom line" },
+    { id: "d3_54", en: "disposable income", pos: "n.", cn: "可支配收入", tip: "税后可自由用于消费或储蓄的收入，消费报道高频词" },
+    { id: "d3_55", en: "creditor", pos: "n.", cn: "债权人，放贷方", tip: "对应 debtor（债务人）" },
+    { id: "d3_56", en: "bear interest", pos: "phr.", cn: "产生利息，生息", tip: "搭配 interest-bearing account（计息账户）" },
+    { id: "d3_57", en: "prime rate", pos: "n.", cn: "最优惠贷款利率", tip: "银行给予信用最高企业客户的基准利率" },
+    { id: "d3_58", en: "remit", pos: "v.", cn: "汇款，寄钱；免除（债务）", tip: "托业付款通知超高频：Please remit payment within 30 days." },
+    { id: "d3_59", en: "wire transfer", pos: "n.", cn: "电汇，银行转账", tip: "国际货款结算最常见方式之一" },
+    { id: "d3_60", en: "automatic deposit payment", pos: "n.", cn: "自动存款支付，自动扣款转账", tip: "银行常用自动代发工资或自动扣缴账单服务" },
+    { id: "d3_61", en: "minimum balance", pos: "n.", cn: "最低余额（要求）", tip: "银行条款常写：maintain a minimum balance of $500 to avoid fees" },
+    { id: "d3_62", en: "draw out cash", pos: "phr.", cn: "取出现金，提款", tip: "同义词 withdraw cash（从 ATM 或柜台取现）" },
+    { id: "d3_63", en: "tax return", pos: "n.", cn: "纳税申报表", tip: "搭配 file a tax return（提交报税表）" },
+    { id: "d3_64", en: "taxable", pos: "adj.", cn: "应纳税的，需缴税的", tip: "反义词 tax-exempt（免税的）；搭配 taxable income（应税收入）" },
+    { id: "d3_65", en: "late-payment fee", pos: "n.", cn: "滞纳金，逾期付款费", tip: "信用卡与水电/发票催款单高频词" },
+    { id: "d3_66", en: "in full", pos: "phr.", cn: "全额地，全部地", tip: "搭配 pay the invoice in full（全额结清发票）" },
+    { id: "d3_67", en: "fund raiser", pos: "n.", cn: "募捐活动，筹资者", tip: "也拼作 fundraiser；常见于非营利组织和社区报道" },
+    { id: "d3_68", en: "face value", pos: "n.", cn: "（债券/票券）面值，票面价值", tip: "金融与礼券常见词；也引申为“表面意思”" },
+    { id: "d3_69", en: "investment portfolio", pos: "n.", cn: "投资组合", tip: "搭配 diversify an investment portfolio（分散投资组合）" },
+    { id: "d3_70", en: "teller", pos: "n.", cn: "银行出纳员，柜员", tip: "ATM 全称 Automated Teller Machine（自动柜员机）" }
   ],
   part5: [
     {
@@ -162,6 +184,33 @@ window.TOEIC_DATA.days.push({
       tag: "投资语境",
       explain: "投资者保持谨慎的原因是科技板块近期“剧烈动荡不稳定”，选 volatile。",
       translation: "由于过去两周科技板块异常动荡，投资者依然保持谨慎。"
+    },
+    {
+      id: "d3_p5_13",
+      sentence: "After three years of heavy losses, the restructured airline is finally back _______ this quarter.",
+      options: ["in the black", "in the red", "in person", "in bulk"],
+      answer: 0,
+      tag: "财经高频习语",
+      explain: "前文是三年巨额亏损，finally back 提示转折“终于恢复盈利”，选 in the black（盈利）；in the red 为亏损。",
+      translation: "经历三年巨额亏损后，重组后的航空公司本季度终于重新实现盈利。"
+    },
+    {
+      id: "d3_p5_14",
+      sentence: "To avoid incurring a 5 percent _______, please ensure that your monthly balance is paid in full by the tenth of the month.",
+      options: ["late-payment fee", "prime rate", "tax return", "face value"],
+      answer: 0,
+      tag: "账单催缴",
+      explain: "按时全额结清账单是为了避免产生“滞纳金”，选 late-payment fee。",
+      translation: "为避免产生 5% 的滞纳金，请确保每月十日前全额结清您的月度账单。"
+    },
+    {
+      id: "d3_p5_15",
+      sentence: "Overseas buyers are kindly requested to _______ the balance via international wire transfer within fourteen days.",
+      options: ["remit", "rebound", "fluctuate", "hamper"],
+      answer: 0,
+      tag: "商务付款动词",
+      explain: "remit + 款项/balance 意为“汇款/支付款项”，是外贸请款单经典动词。",
+      translation: "敬请海外买方在十四天内通过国际电汇方式支付尾款。"
     }
   ]
 });

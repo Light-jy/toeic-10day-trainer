@@ -52,7 +52,29 @@ window.TOEIC_DATA.days.push({
     { id: "d10_45", en: "approve of", pos: "phr.", cn: "赞成，同意", tip: "原文档 #50；注意及物动词 approve a budget（批准预算）不加 of" },
     { id: "d10_46", en: "attribute to", pos: "phr.", cn: "把……归因于……", tip: "原文档 #60；搭配 attribute the success to teamwork" },
     { id: "d10_47", en: "in bulk", pos: "phr.", cn: "批量地，大宗地", tip: "原文档 #85；采购高频：purchase office supplies in bulk" },
-    { id: "d10_48", en: "in case of", pos: "phr.", cn: "万一，如果发生（+ 名词）", tip: "原文档 #95；区分 in case + 句子；#96 in no case 句首同样倒装！" }
+    { id: "d10_48", en: "in case of", pos: "phr.", cn: "万一，如果发生（+ 名词）", tip: "原文档 #95；区分 in case + 句子；#96 in no case 句首同样倒装！" },
+    { id: "d10_49", en: "a variety of", pos: "phr.", cn: "各种各样的，多种多样的", tip: "托业广告高频短语，同义词 a wide range of" },
+    { id: "d10_50", en: "be committed to", pos: "phr.", cn: "致力于，承诺于（+ 名词/doing）", tip: "高频陷阱！to 是介词，后接动名词：be committed to providing quality service" },
+    { id: "d10_51", en: "come up with", pos: "phr.", cn: "提出，想出（计划/方案/点子）", tip: "会议讨论高频：come up with an innovative solution" },
+    { id: "d10_52", en: "enhance", pos: "v.", cn: "提升，增强，改进", tip: "托业最爱正向动词之一：enhance productivity/customer experience" },
+    { id: "d10_53", en: "ensure", pos: "v.", cn: "确保，保证", tip: "区分 ensure（确保某事发生）与 insure（投保）" },
+    { id: "d10_54", en: "extensive", pos: "adj.", cn: "范围广的，广泛的，深入的", tip: "搭配 extensive experience/research（丰富的经验/广泛的研究）" },
+    { id: "d10_55", en: "fabulous", pos: "adj.", cn: "极好的，绝妙的", tip: "产品与活动宣传中的强赞美形容词，近义词 stunning / outstanding" },
+    { id: "d10_56", en: "handy", pos: "adj.", cn: "便利的，手边好用的", tip: "搭配 come in handy（派上用场）、a handy guide" },
+    { id: "d10_57", en: "incomparable", pos: "adj.", cn: "无法比较的，无与伦比的", tip: "同义词 unparalleled（无与伦比的），广告高端卖点高频词" },
+    { id: "d10_58", en: "unparalleled", pos: "adj.", cn: "无与伦比的，空前的", tip: "搭配 unparalleled comfort/service（无与伦比的舒适/服务）" },
+    { id: "d10_59", en: "outstanding", pos: "adj.", cn: "杰出的，优秀的；未结清的（账款）", tip: "一词多义！表扬员工意为“杰出的”，财务账单意为“未付的（outstanding balance）”" },
+    { id: "d10_60", en: "prestigious", pos: "adj.", cn: "有名声的，有威望的", tip: "搭配 prestigious award/university（享有盛誉的奖项/大学）" },
+    { id: "d10_61", en: "stunning", pos: "adj.", cn: "惊人的，极美的，极好的", tip: "酒店风景或产品外观广告高频：stunning ocean views" },
+    { id: "d10_62", en: "specialize in", pos: "phr.", cn: "专攻，专门从事于……", tip: "企业简介第一句必考：Our firm specializes in eco-friendly packaging." },
+    { id: "d10_63", en: "efficient", pos: "adj.", cn: "有效率的，高效的", tip: "名词 efficiency；搭配 energy-efficient（节能高效的）" },
+    { id: "d10_64", en: "promising", pos: "adj.", cn: "有前途的，大有希望的", tip: "搭配 a promising career/market（很有前景的事业/市场）" },
+    { id: "d10_65", en: "reliable", pos: "adj.", cn: "值得信赖的，可靠的", tip: "动词 rely on；搭配 a reliable supplier（可靠的供应商）" },
+    { id: "d10_66", en: "thoroughly", pos: "adv.", cn: "彻底地，仔细地", tip: "搭配 inspect/review thoroughly（彻底检查/仔细审阅）" },
+    { id: "d10_67", en: "recur", pos: "v.", cn: "再次发生，重现", tip: "名词 recurrence；客服与维修邮件常写：to prevent the issue from recurring" },
+    { id: "d10_68", en: "stabilize", pos: "v.", cn: "使稳定，趋于平稳", tip: "经济报道高频：prices have begun to stabilize" },
+    { id: "d10_69", en: "range from", pos: "phr.", cn: "在……到……范围内变化", tip: "固定结构 range from A to B（从 A 到 B 不等）" },
+    { id: "d10_70", en: "as usual", pos: "phr.", cn: "像往常一样，照例", tip: "日程变更通知常用：Classes will resume as usual on Monday." }
   ],
   part5: [
     {
@@ -162,6 +184,33 @@ window.TOEIC_DATA.days.push({
       tag: "高频时间短语",
       explain: "at least one week in advance 意为“至少提前一周”，托业预订通知必考短语。",
       translation: "由于名额严格有限，请务必至少提前一周预订您的研讨会席位。"
+    },
+    {
+      id: "d10_p5_13",
+      sentence: "Our hospitality group is fully committed to _______ personalized service to every traveler who stays with us.",
+      options: ["providing", "provide", "provided", "provision"],
+      answer: 0,
+      tag: "语法陷阱",
+      explain: "be committed to 中的 to 是介词，后面必须接动名词（V-ing），故填 providing！这是托业 Part 5 超级经典陷阱题。",
+      translation: "我们的酒店集团全心致力于为每一位下榻的旅客提供个性化服务。"
+    },
+    {
+      id: "d10_p5_14",
+      sentence: "Ticket prices for the summer jazz festival _______ $25 for lawn seating to $120 for front-row VIP passes.",
+      options: ["range from", "specialize in", "come up with", "account for"],
+      answer: 0,
+      tag: "固定结构",
+      explain: "range from A to B 意为“价格/数量在 A 到 B 之间不等”，与后文 to $120 精准呼应。",
+      translation: "夏季爵士音乐节的票价从草坪座位的 25 美元到前排贵宾票的 120 美元不等。"
+    },
+    {
+      id: "d10_p5_15",
+      sentence: "Before signing the final inspection report, the chief engineer _______ tested every emergency generator.",
+      options: ["thoroughly", "approximately", "ultimately", "substantially"],
+      answer: 0,
+      tag: "副词辨析",
+      explain: "修饰动词 tested（测试）表示“彻底地、仔细地测试”，选 thoroughly。",
+      translation: "在签署最终检验报告之前，总工程师彻底测试了每一台应急发电机。"
     }
   ]
 });

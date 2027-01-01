@@ -52,7 +52,25 @@ window.TOEIC_DATA.days.push({
     { id: "d1_45", en: "maternity leave", pos: "n.", cn: "产假", tip: "对比 paid leave（带薪假）、sick leave（病假）" },
     { id: "d1_46", en: "letter of recommendation", pos: "n.", cn: "推荐信", tip: "招聘材料常与 resume / curriculum vitae (CV) 并列" },
     { id: "d1_47", en: "prior experience", pos: "n.", cn: "过往工作经历", tip: "招聘启事常写：Prior experience is preferred/required." },
-    { id: "d1_48", en: "no later than", pos: "phr.", cn: "不晚于，最迟在……之前", tip: "截止时间高频表达：Applications must arrive no later than Friday.", errata: "原文档 P1 误拼为 no latter than" }
+    { id: "d1_48", en: "no later than", pos: "phr.", cn: "不晚于，最迟在……之前", tip: "截止时间高频表达：Applications must arrive no later than Friday.", errata: "原文档 P1 误拼为 no latter than" },
+    { id: "d1_49", en: "commission", pos: "n.", cn: "佣金，提成；委员会", tip: "销售薪酬常考 sales commission（销售提成），机构语境指委员会" },
+    { id: "d1_50", en: "competitive salary", pos: "n.", cn: "有竞争力的薪水", tip: "招聘广告标配福利句：We offer a competitive salary and full benefits." },
+    { id: "d1_51", en: "diploma", pos: "n.", cn: "毕业证书，文凭", tip: "搭配 high school/college diploma；同类词 certificate（资格证书）" },
+    { id: "d1_52", en: "help wanted", pos: "phr.", cn: "招聘广告，诚聘启事", tip: "报刊与商店橱窗常见的“招聘”标题" },
+    { id: "d1_53", en: "paid vacation", pos: "n.", cn: "带薪休假", tip: "同义词 paid leave / paid time off (PTO)" },
+    { id: "d1_54", en: "regular job", pos: "n.", cn: "固定工作，正式岗位", tip: "对应 temporary job（临时工）" },
+    { id: "d1_55", en: "temporary job", pos: "n.", cn: "临时工，短期职位", tip: "招聘中常见 temp worker / temporary position" },
+    { id: "d1_56", en: "salary history", pos: "n.", cn: "工资历史记录，过往薪资", tip: "求职申请材料常与 resume（简历）一并要求提交" },
+    { id: "d1_57", en: "undergraduate", pos: "n./adj.", cn: "大学本科生；本科的", tip: "对比 graduate（毕业生/研究生）" },
+    { id: "d1_58", en: "retiree", pos: "n.", cn: "退休人员，离职者", tip: "后缀 -ee 表示动作承受者或状态者（动词 retire）" },
+    { id: "d1_59", en: "reapplication", pos: "n.", cn: "重新申请，再申请", tip: "词根 re-（再次）+ application（申请）" },
+    { id: "d1_60", en: "written application", pos: "n.", cn: "书面申请书", tip: "对比 online application（网申）或 apply in person（亲自申请）" },
+    { id: "d1_61", en: "in person", pos: "phr.", cn: "亲自，当面", tip: "托业超高频短语：apply/register/pick up in person（亲自申请/登记/领取）" },
+    { id: "d1_62", en: "staff meeting", pos: "n.", cn: "全体员工会议", tip: "通知与备忘录常考：weekly/mandatory staff meeting" },
+    { id: "d1_63", en: "handout", pos: "n.", cn: "（会议/培训）分发材料，讲义", tip: "会议听力高频词：distribute/pass out handouts" },
+    { id: "d1_64", en: "minutes", pos: "n.", cn: "会议记录，会议纪要（必用复数）", tip: "托业熟词僻义 TOP 10！搭配 take the minutes（做会议记录）" },
+    { id: "d1_65", en: "reschedule", pos: "v.", cn: "重新安排日程，改期", tip: "搭配 reschedule an appointment/interview for next Tuesday" },
+    { id: "d1_66", en: "call off", pos: "phr.", cn: "取消（会议/活动）", tip: "同义词 cancel；注意与 put off（推迟）区分！" }
   ],
   part5: [
     {
@@ -162,6 +180,33 @@ window.TOEIC_DATA.days.push({
       tag: "招聘高频词",
       explain: "short-listed applicants 指“初审合格/入围复试的申请人”，常出现在招聘广告末尾。",
       translation: "仅入围初选的申请人将接到电话通知，安排线下面试。"
+    },
+    {
+      id: "d1_p5_13",
+      sentence: "Ms. Rivera was asked to take the _______ during Friday's staff meeting and email a summary to all department heads.",
+      options: ["minutes", "diplomas", "commissions", "retirees"],
+      answer: 0,
+      tag: "熟词僻义",
+      explain: "take the minutes 是托业办公室超高频固定搭配，意为“做会议记录/纪要”。",
+      translation: "里维拉女士被安排在周五的员工会议上做会议记录，并将纪要发邮件给各部门主管。"
+    },
+    {
+      id: "d1_p5_14",
+      sentence: "Due to the severe snowstorm, management had no choice but to _______ the outdoor team-building retreat.",
+      options: ["call off", "lay off", "take over", "drop by"],
+      answer: 0,
+      tag: "动词短语辨析",
+      explain: "call off 意为“取消（活动/会议）”；lay off 是裁员，take over 是接管，drop by 是顺便拜访。",
+      translation: "由于强暴风雪，管理层别无选择，只能取消这次户外团建活动。"
+    },
+    {
+      id: "d1_p5_15",
+      sentence: "All new employees must bring two forms of identification and complete the security badge registration _______.",
+      options: ["in person", "in stock", "in full", "in bulk"],
+      answer: 0,
+      tag: "高频短语",
+      explain: "in person 意为“亲自、当面”，办理安全门禁卡需要本人到场登记。",
+      translation: "所有新员工必须携带两份身份证明并亲自办理安全门禁卡登记。"
     }
   ]
 });

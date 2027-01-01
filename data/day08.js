@@ -52,7 +52,23 @@ window.TOEIC_DATA.days.push({
     { id: "d8_45", en: "taper off", pos: "phr.", cn: "（雨雪等）逐渐减弱、停止", tip: "天气预报常说：The rain will taper off by late afternoon." },
     { id: "d8_46", en: "breeze", pos: "n.", cn: "微风，和风", tip: "搭配 light wind / sea breeze；对比 tornado（龙卷风）" },
     { id: "d8_47", en: "crisp", pos: "adj.", cn: "（空气/天气）清爽的，清冽的", tip: "搭配 a crisp autumn morning（秋高气爽的早晨）" },
-    { id: "d8_48", en: "cut corners", pos: "phr.", cn: "抄近路；偷工减料", tip: "原文档 P5 收入，托业商业语境常考“为省钱而偷工减料”" }
+    { id: "d8_48", en: "cut corners", pos: "phr.", cn: "抄近路；偷工减料", tip: "原文档 P5 收入，托业商业语境常考“为省钱而偷工减料”" },
+    { id: "d8_49", en: "duty-free shop", pos: "n.", cn: "免税店", tip: "机场出境大厅高频场景词" },
+    { id: "d8_50", en: "kiosk", pos: "n.", cn: "报刊亭，信息亭，自助服务亭", tip: "机场常用 self-check-in kiosk（自助值机亭）" },
+    { id: "d8_51", en: "vending machine", pos: "n.", cn: "自动贩卖机", tip: "车站、医院与办公楼走廊常见设备" },
+    { id: "d8_52", en: "commissary", pos: "n.", cn: "（企业/机构内部的）食堂，小卖部", tip: "同义词 cafeteria / subsidized canteen" },
+    { id: "d8_53", en: "central business district", pos: "n.", cn: "中心商务区（CBD）", tip: "原书作 center business district，标准英文常写 central business district" },
+    { id: "d8_54", en: "convenience store", pos: "n.", cn: "便利店", tip: "生活与社区商业地图常见地点" },
+    { id: "d8_55", en: "flea market", pos: "n.", cn: "跳蚤市场，二手集市", tip: "社区周末活动与公告常考地点" },
+    { id: "d8_56", en: "open-air market", pos: "n.", cn: "露天市场，户外市集", tip: "常与 farmers' market（农贸集市）一起出现" },
+    { id: "d8_57", en: "auditorium", pos: "n.", cn: "大礼堂，观众席", tip: "公司年会、讲座与颁奖典礼常见举办场地" },
+    { id: "d8_58", en: "business day", pos: "n.", cn: "工作日（不含周末与法定假日）", tip: "配送与退款承诺高频：within 3 to 5 business days" },
+    { id: "d8_59", en: "check out", pos: "phr.", cn: "办理退房；借阅图书；结账离开", tip: "托业多场景高频短语：酒店退房、图书馆借书、超市结账" },
+    { id: "d8_60", en: "drop by", pos: "phr.", cn: "顺便拜访，顺路过来", tip: "口语与邀请邮件常用：Feel free to drop by my office anytime." },
+    { id: "d8_61", en: "identification", pos: "n.", cn: "身份证明，证件（简写 ID）", tip: "机场值机与访客登记必考：photo identification（带照片的证件）" },
+    { id: "d8_62", en: "power usage", pos: "n.", cn: "用电量，电力消耗", tip: "水电账单表格常见项，常与 power company / water company 同现" },
+    { id: "d8_63", en: "service fee", pos: "n.", cn: "服务费，手续费", tip: "票务预订、银行与快递表格常见费用项" },
+    { id: "d8_64", en: "ahead", pos: "adv.", cn: "提前，在前面", tip: "搭配 book/plan ahead（提前预订/规划）" }
   ],
   part5: [
     {
@@ -162,6 +178,33 @@ window.TOEIC_DATA.days.push({
       tag: "高频介词",
       explain: "via 意为“经由、通过（某路径）”，简洁地道。",
       translation: "要想快速到达中央图书馆，您可以直接经由新建的人行天桥步行前往。"
+    },
+    {
+      id: "d8_p5_13",
+      sentence: "Refunds for canceled train tickets are typically processed back to your original credit card within five _______.",
+      options: ["business days", "duty-free shops", "service fees", "power usages"],
+      answer: 0,
+      tag: "售后时间表达",
+      explain: "within five business days 意为“五个工作日内”，是退款和快递通知标配表达。",
+      translation: "取消火车票的退款通常会在五个工作日内原路退回您的信用卡。"
+    },
+    {
+      id: "d8_p5_14",
+      sentence: "Travelers carrying only hand luggage can print their boarding passes quickly at any self-service _______ in Terminal 2.",
+      options: ["kiosk", "auditorium", "commissary", "detour"],
+      answer: 0,
+      tag: "机场场景词",
+      explain: "self-service kiosk 指机场的“自助值机亭/信息亭”。",
+      translation: "仅携带手提行李的旅客可以在二号航站楼的任意自助服务亭快速打印登机牌。"
+    },
+    {
+      id: "d8_p5_15",
+      sentence: "All visitors must present valid photo _______ at the lobby security desk before receiving a temporary pass.",
+      options: ["identification", "precipitation", "accommodations", "turbulence"],
+      answer: 0,
+      tag: "访客登记高频",
+      explain: "valid photo identification 意为“有效带照片的身份证明（如身份证/护照）”。",
+      translation: "所有访客在领取临时通行证前，必须在大堂安保前台出示有效的带照片身份证件。"
     }
   ]
 });

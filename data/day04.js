@@ -52,7 +52,25 @@ window.TOEIC_DATA.days.push({
     { id: "d4_45", en: "cost-effective", pos: "adj.", cn: "具成本效益的，划算的", tip: "托业商务提案最爱的正向评价形容词" },
     { id: "d4_46", en: "quota", pos: "n.", cn: "配额，定额，指标", tip: "搭配 sales quota（销售指标）、import quota（进口配额）" },
     { id: "d4_47", en: "credible", pos: "adj.", cn: "可信的，可靠的", tip: "名词 credibility（公信力）；反义词 dubious" },
-    { id: "d4_48", en: "collective bargaining", pos: "n.", cn: "劳资集体谈判", tip: "原文档 Contract 板块常与 labor contract / strike 共现" }
+    { id: "d4_48", en: "collective bargaining", pos: "n.", cn: "劳资集体谈判", tip: "原文档 Contract 板块常与 labor contract / strike 共现" },
+    { id: "d4_49", en: "consignment", pos: "n.", cn: "托运，寄售，一批托运货物", tip: "外贸与零售高频：sell goods on consignment（寄售商品）" },
+    { id: "d4_50", en: "place an order", pos: "phr.", cn: "下订单，订购", tip: "三连搭配：place an order（下单）→ take an order（接单）→ fill an order（发货履约）" },
+    { id: "d4_51", en: "fill an order", pos: "phr.", cn: "完成订单，按订单供货", tip: "同义表达 fulfill an order（仓库配货发出）" },
+    { id: "d4_52", en: "take an order", pos: "phr.", cn: "接受订购，点单", tip: "既用于商务销售接单，也用于餐厅服务员点菜" },
+    { id: "d4_53", en: "in stock", pos: "phr.", cn: "有现货，有库存的", tip: "反义短语 out of stock（缺货/售罄）" },
+    { id: "d4_54", en: "out of stock", pos: "phr.", cn: "售罄的，无库存的", tip: "订货回复邮件高频：temporarily out of stock（暂时缺货）" },
+    { id: "d4_55", en: "be all sold out", pos: "phr.", cn: "全部售罄，卖光", tip: "门票与促销商品公告高频表达" },
+    { id: "d4_56", en: "distribution network", pos: "n.", cn: "分销网络，流通网", tip: "企业扩张与供应链报道高频词" },
+    { id: "d4_57", en: "trade show", pos: "n.", cn: "贸易展览会，行业展销会", tip: "同义词 exhibition / expo" },
+    { id: "d4_58", en: "confer", pos: "v.", cn: "商议，协商；授予（学位/荣誉）", tip: "搭配 confer with colleagues（与同事商议）；名词 conference" },
+    { id: "d4_59", en: "call to order", pos: "phr.", cn: "宣布开会，维持会议秩序", tip: "会议流程用语：The chairperson called the meeting to order at 9:00." },
+    { id: "d4_60", en: "implement", pos: "v.", cn: "执行，实施，贯彻（政策/方案）", tip: "托业超高频动词！名词 implementation" },
+    { id: "d4_61", en: "regulation", pos: "n.", cn: "规章，法规，管理规定", tip: "搭配 safety regulations（安全规定）、comply with regulations" },
+    { id: "d4_62", en: "take measures", pos: "phr.", cn: "采取措施", tip: "同义表达 take steps/action；搭配 take preventive measures（采取预防措施）" },
+    { id: "d4_63", en: "written permission", pos: "n.", cn: "书面许可，书面批准", tip: "合规与版权条款高频：without prior written permission" },
+    { id: "d4_64", en: "fine", pos: "n./v.", cn: "罚金，罚款；对……处以罚款", tip: "熟词僻义！违规停车或图书逾期常考 pay a fine" },
+    { id: "d4_65", en: "dues", pos: "n.", cn: "会费，应缴费用（常作复数）", tip: "原书单数写 due（会费），实际托业多考 membership dues（会员费）" },
+    { id: "d4_66", en: "billing information", pos: "n.", cn: "账单信息，付款结算信息", tip: "网购与会员续费表格高频项" }
   ],
   part5: [
     {
@@ -162,6 +180,33 @@ window.TOEIC_DATA.days.push({
       tag: "会议高频词",
       explain: "postpone... until... 意为“将……推迟至……”。",
       translation: "由于几位重要高管在机场延误，主席决定将会议推迟至下午两点。"
+    },
+    {
+      id: "d4_p5_13",
+      sentence: "Because the requested blue desk chairs are temporarily _______, we expect to ship your complete order next Wednesday.",
+      options: ["out of stock", "in the black", "on behalf of", "in person"],
+      answer: 0,
+      tag: "订单邮件高频",
+      explain: "因为暂时“缺货（out of stock）”，所以预计下周三才能完整发货。",
+      translation: "由于您订购的蓝色办公椅暂时缺货，我们预计下周三为您发出整笔订单。"
+    },
+    {
+      id: "d4_p5_14",
+      sentence: "Following the recent data breach, the company immediately _______ strict measures to protect customer billing information.",
+      options: ["implemented", "adjourned", "conceded", "waived"],
+      answer: 0,
+      tag: "动词搭配",
+      explain: "implement measures/policies 意为“实施措施/政策”，与保护客户账单信息的语境高度一致。",
+      translation: "在近期发生数据泄露事件后，该公司立即实施了严格措施以保护客户账单信息。"
+    },
+    {
+      id: "d4_p5_15",
+      sentence: "No portion of this training manual may be reproduced in any form without prior _______ from the publisher.",
+      options: ["written permission", "purchase order", "trade show", "bill of lading"],
+      answer: 0,
+      tag: "版权与合规",
+      explain: "without prior written permission 意为“未经事先书面许可”，是版权声明和商业文件经典句型。",
+      translation: "未经出版方事先书面许可，不得以任何形式复制本培训手册的任何部分。"
     }
   ]
 });

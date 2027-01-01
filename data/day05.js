@@ -52,7 +52,27 @@ window.TOEIC_DATA.days.push({
     { id: "d5_45", en: "receipt", pos: "n.", cn: "收据，发票回执；收到", tip: "注意 p 不发音；upon receipt of...（一经收到……）" },
     { id: "d5_46", en: "vendor", pos: "n.", cn: "供应商，卖主，小贩", tip: "原文档 P21 拼作 vender，标准商务拼写为 vendor" },
     { id: "d5_47", en: "workmanship", pos: "n.", cn: "工艺，做工，手艺", tip: "产品保修书高频：defects in materials or workmanship" },
-    { id: "d5_48", en: "dissatisfied", pos: "adj.", cn: "不满意的", tip: "搭配 be dissatisfied with（对……不满）" }
+    { id: "d5_48", en: "dissatisfied", pos: "adj.", cn: "不满意的", tip: "搭配 be dissatisfied with（对……不满）" },
+    { id: "d5_49", en: "complimentary", pos: "adj.", cn: "免费赠送的，赠阅的；赞美的", tip: "托业阅读与听力超高频！搭配 complimentary breakfast/parking/ticket（免费早餐/停车/门票）" },
+    { id: "d5_50", en: "gift certificate", pos: "n.", cn: "礼品券，礼券", tip: "同义词 gift voucher / gift card" },
+    { id: "d5_51", en: "classified ad", pos: "n.", cn: "分类广告（报刊/网站）", tip: "常见于招聘、租房、二手转让专栏" },
+    { id: "d5_52", en: "place an ad", pos: "phr.", cn: "刊登广告，投放广告", tip: "同义表达 run an advertisement" },
+    { id: "d5_53", en: "toll-free number", pos: "n.", cn: "免费客服电话（如 800/888 号码）", tip: "搭配 call our toll-free number for assistance" },
+    { id: "d5_54", en: "call for reservation", pos: "phr.", cn: "致电预约，电话预订", tip: "餐厅、酒店及诊所广告常见行动号召语" },
+    { id: "d5_55", en: "potential client", pos: "n.", cn: "潜在客户", tip: "同义词 prospect customer（潜在顾客）" },
+    { id: "d5_56", en: "prospect customer", pos: "n.", cn: "潜在顾客，意向客户", tip: "常写作 prospective customer" },
+    { id: "d5_57", en: "buying spree", pos: "n.", cn: "疯狂购物，抢购潮", tip: "节日促销或企业大举并购新闻常见表达" },
+    { id: "d5_58", en: "cover price", pos: "n.", cn: "（杂志/图书）封面定价", tip: "订阅广告常写：Save 40% off the cover price!" },
+    { id: "d5_59", en: "price range", pos: "n.", cn: "价格范围，价位区间", tip: "搭配 within your price range（在你的预算价位内）" },
+    { id: "d5_60", en: "purchasing power", pos: "n.", cn: "购买力，消费能力", tip: "市场分析与宏观经济报道高频词" },
+    { id: "d5_61", en: "redeem", pos: "v.", cn: "兑换（优惠券/积分）；弥补", tip: "托业促销广告必考词：redeem a coupon/voucher at any store" },
+    { id: "d5_62", en: "trade-in", pos: "n./adj.", cn: "以旧换新，折价抵换", tip: "汽车、电子产品促销常用：trade-in value（折旧抵扣价）" },
+    { id: "d5_63", en: "slash", pos: "v.", cn: "大幅削减，大幅降价", tip: "比 cut 语气更强：slash prices by 50%（大砍价 50%）" },
+    { id: "d5_64", en: "sales volume", pos: "n.", cn: "销售量，销量", tip: "对比 sales figures（销售数据/销售额）" },
+    { id: "d5_65", en: "sales figures", pos: "n.", cn: "销售数据，销售额", tip: "季度业绩汇报高频词" },
+    { id: "d5_66", en: "marketable", pos: "adj.", cn: "有销路的，适于销售的", tip: "搭配 marketable skills/products（有市场竞争力的技能/适销产品）" },
+    { id: "d5_67", en: "mass marketing", pos: "n.", cn: "大众营销，大规模市场推销", tip: "对比 niche marketing（细分/利基营销）" },
+    { id: "d5_68", en: "concession stand", pos: "n.", cn: "（影院/场馆内）特许零食摊位", tip: "体育场馆、剧院、展会通知常见词" }
   ],
   part5: [
     {
@@ -162,6 +182,33 @@ window.TOEIC_DATA.days.push({
       tag: "正式动词",
       explain: "solicit suggestions/feedback 意为“征集建议/意见”，书面语高频词。",
       translation: "在重新设计网站前，博物馆发出了一封简短邮件，向常客征集改进建议。"
+    },
+    {
+      id: "d5_p5_13",
+      sentence: "All guests staying at the Harbor View Hotel receive a _______ hot breakfast buffet every morning.",
+      options: ["complimentary", "defective", "marketable", "dissatisfied"],
+      answer: 0,
+      tag: "广告高频词",
+      explain: "complimentary 意为“免费赠送的”，complimentary breakfast（免费早餐）是托业酒店与活动高频搭配。",
+      translation: "入住海景酒店的所有客人每天早晨均可享用免费热自助早餐。"
+    },
+    {
+      id: "d5_p5_14",
+      sentence: "Customers can _______ their accumulated loyalty points for discounted airline tickets or hotel stays online.",
+      options: ["redeem", "slash", "incur", "solicit"],
+      answer: 0,
+      tag: "固定搭配",
+      explain: "redeem points/coupons for sth. 意为“用积分/优惠券兑换……”，是促销与会员邮件必考动词。",
+      translation: "顾客可以在线使用累积的会员积分兑换打折机票或酒店住宿。"
+    },
+    {
+      id: "d5_p5_15",
+      sentence: "To clear out winter inventory before March, the department store has _______ prices on all wool coats by up to 60 percent.",
+      options: ["slashed", "redeemed", "refunded", "reimbursed"],
+      answer: 0,
+      tag: "促销动词",
+      explain: "slash prices by... 意为“大幅削减价格/狂降……”，符合清仓大甩卖语境。",
+      translation: "为了在三月前清理冬季库存，这家百货商场已将所有羊毛大衣的价格大幅下调至多 60%。"
     }
   ]
 });

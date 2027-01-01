@@ -1,4 +1,4 @@
-const CACHE_NAME = "toeic-10day-v2";
+const CACHE_NAME = "toeic-10day-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -39,7 +39,14 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || url.pathname.startsWith("/api/") || url.origin !== location.origin) {
     return;
   }
+  // Network-first so mobile PWA always picks up latest UI updates immediately, with offline fallback
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((resp) => {
+        const clone = resp.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return resp;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

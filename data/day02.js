@@ -52,7 +52,25 @@ window.TOEIC_DATA.days.push({
     { id: "d2_45", en: "track record", pos: "n.", cn: "过往业绩，履历记录", tip: "搭配 a proven track record（经过验证的卓越业绩）" },
     { id: "d2_46", en: "thrive", pos: "v.", cn: "兴旺，繁荣，蓬勃发展", tip: "同义词 prosper / flourish；名词 prosperity（繁荣）" },
     { id: "d2_47", en: "rival", pos: "n./v.", cn: "竞争对手；与……匹敌", tip: "同义词 competitor；常见搭配 main/arch rival" },
-    { id: "d2_48", en: "embezzle", pos: "v.", cn: "挪用，盗用（公款）", tip: "职场合规与法务新闻常见词" }
+    { id: "d2_48", en: "embezzle", pos: "v.", cn: "挪用，盗用（公款）", tip: "职场合规与法务新闻常见词" },
+    { id: "d2_49", en: "downsize", pos: "v.", cn: "缩减规模，精简人员", tip: "企业削减成本高频词：downsize the workforce/operations" },
+    { id: "d2_50", en: "go out of business", pos: "phr.", cn: "歇业，停业，倒闭", tip: "同义表达 go bankrupt / close down" },
+    { id: "d2_51", en: "take over", pos: "phr.", cn: "接管，接手（职位或公司）", tip: "名词形式 takeover（收购接管）" },
+    { id: "d2_52", en: "parent company", pos: "n.", cn: "母公司，总公司", tip: "对应 subsidiary（子公司）" },
+    { id: "d2_53", en: "partnership", pos: "n.", cn: "合作关系，合伙企业", tip: "搭配 form/enter into a partnership with（与……建立合作关系）" },
+    { id: "d2_54", en: "non-profit organization", pos: "n.", cn: "非营利组织", tip: "简写 NPO / NGO，常见于慈善募捐与社区活动阅读" },
+    { id: "d2_55", en: "public sector", pos: "n.", cn: "公共部门，国有企业/政府机构", tip: "对应 private sector（私营部门/私人企业）" },
+    { id: "d2_56", en: "private sector", pos: "n.", cn: "私营部门，私人企业", tip: "财经报道常对比 public sector 与 private sector 的就业与投资" },
+    { id: "d2_57", en: "entity", pos: "n.", cn: "实体，独立存在体（如法人实体）", tip: "搭配 legal/business entity（法人/商业实体）" },
+    { id: "d2_58", en: "branch manager", pos: "n.", cn: "分店经理，分行行长", tip: "常见管理岗位词群：store manager / shift manager / construction manager" },
+    { id: "d2_59", en: "administrator", pos: "n.", cn: "管理者，行政人员，系统管理员", tip: "名词 administration（行政管理部门）" },
+    { id: "d2_60", en: "consultant", pos: "n.", cn: "顾问，咨询师", tip: "动词 consult；搭配 management/financial consultant" },
+    { id: "d2_61", en: "management right", pos: "n.", cn: "经营权，管理权", tip: "企业并购与股权转让报道高频词" },
+    { id: "d2_62", en: "corporate performance", pos: "n.", cn: "企业业绩，公司表现", tip: "财报与董事会总结高频表达" },
+    { id: "d2_63", en: "emerging market", pos: "n.", cn: "新兴市场", tip: "指高速成长的发展中市场，常与 overseas market 并列" },
+    { id: "d2_64", en: "domestic market", pos: "n.", cn: "国内市场", tip: "反义词 overseas/international market（海外/国际市场）" },
+    { id: "d2_65", en: "overseas market", pos: "n.", cn: "海外市场", tip: "搭配 expand into overseas markets（拓展海外市场）" },
+    { id: "d2_66", en: "market climate", pos: "n.", cn: "市场环境，市场氛围", tip: "同义词 business environment / economic climate" }
   ],
   part5: [
     {
@@ -162,6 +180,33 @@ window.TOEIC_DATA.days.push({
       tag: "动词辨析",
       explain: "Despite 引导让步状语，尽管竞争激烈，初创公司仍持续“蓬勃发展”，选 thrive。",
       translation: "尽管面临大型竞争对手的激烈竞争，这家本土软件初创企业仍在细分市场持续蓬勃发展。"
+    },
+    {
+      id: "d2_p5_13",
+      sentence: "When Mr. Sato retires at the end of June, Ms. Kim will _______ his responsibilities as regional sales director.",
+      options: ["take over", "call off", "go out of", "downsize"],
+      answer: 0,
+      tag: "动词短语",
+      explain: "take over one's responsibilities 意为“接手/接管某人的职责”。",
+      translation: "佐藤先生六月底退休后，金女士将接手他作为区域销售总监的职责。"
+    },
+    {
+      id: "d2_p5_14",
+      sentence: "Facing rising rent and declining foot traffic, the chain decided to _______ its operations by closing four smaller stores.",
+      options: ["downsize", "establish", "thrive", "consolidate"],
+      answer: 0,
+      tag: "管理高频词",
+      explain: "关闭四家门店属于“缩减规模”，选 downsize（缩减/精简）。",
+      translation: "面对房租上涨和客流下滑，这家连锁企业决定关闭四家较小门店以缩减运营规模。"
+    },
+    {
+      id: "d2_p5_15",
+      sentence: "The hospital hired an external IT _______ to evaluate its patient database security before upgrading the network.",
+      options: ["consultant", "entity", "partnership", "climate"],
+      answer: 0,
+      tag: "职场人物",
+      explain: "external IT consultant 意为“外部 IT 顾问”，负责评估系统安全。",
+      translation: "医院聘请了一名外部 IT 顾问，在升级网络之前评估其患者数据库的安全性。"
     }
   ]
 });

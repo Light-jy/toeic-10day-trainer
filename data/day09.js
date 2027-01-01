@@ -52,7 +52,23 @@ window.TOEIC_DATA.days.push({
     { id: "d9_45", en: "recreation", pos: "n.", cn: "娱乐，休闲活动", tip: "搭配 recreational facilities（休闲娱乐设施）" },
     { id: "d9_46", en: "prompt", pos: "adj./v.", cn: "迅速的，及时的；促使", tip: "商务高频：prompt response/delivery（及时回复/迅速送达）" },
     { id: "d9_47", en: "favorable", pos: "adj.", cn: "有利的，赞许的，令人满意的", tip: "搭配 favorable reviews/conditions（好评/有利条件）" },
-    { id: "d9_48", en: "eloquent", pos: "adj.", cn: "口才流利的，雄辩的", tip: "搭配 an eloquent speaker（能言善辩的演说家）" }
+    { id: "d9_48", en: "eloquent", pos: "adj.", cn: "口才流利的，雄辩的", tip: "搭配 an eloquent speaker（能言善辩的演说家）" },
+    { id: "d9_49", en: "housing complex", pos: "n.", cn: "住宅小区，公寓建筑群", tip: "物业公告高频地点词，常与 resident（居民）同现" },
+    { id: "d9_50", en: "resident", pos: "n./adj.", cn: "居民，住户；居住的", tip: "搭配 local residents（当地居民）、residential area（住宅区）" },
+    { id: "d9_51", en: "sewerage", pos: "n.", cn: "下水道系统，污水排放设施", tip: "市政维修与环保新闻常见词（同族词 sewer 下水道）" },
+    { id: "d9_52", en: "drip", pos: "v./n.", cn: "滴落，漏水；水滴", tip: "物业报修高频：a dripping faucet/pipe（滴水的水龙头/管道）" },
+    { id: "d9_53", en: "organic food", pos: "n.", cn: "有机食品", tip: "健康餐饮报道常与 chemical-free vegetable（无公害蔬菜）并列" },
+    { id: "d9_54", en: "chemical-free vegetable", pos: "n.", cn: "无公害蔬菜，无化学残留蔬菜", tip: "生鲜超市与农贸市场广告常见卖点" },
+    { id: "d9_55", en: "detergent", pos: "n.", cn: "清洁剂，洗涤剂", tip: "搭配 laundry detergent（洗衣液）；同类词 bleach（漂白剂）" },
+    { id: "d9_56", en: "bleach", pos: "n./v.", cn: "漂白剂；漂白", tip: "酒店保洁与衣物洗涤标签常见词" },
+    { id: "d9_57", en: "pesticide", pos: "n.", cn: "杀虫剂，农药", tip: "农业与环保报道三剑客：pesticide（农药）/ herbicide（除草剂）/ fertilizer（化肥）" },
+    { id: "d9_58", en: "fertilizer", pos: "n.", cn: "肥料，化肥", tip: "园艺、农业与环保报道常见词" },
+    { id: "d9_59", en: "herbicide", pos: "n.", cn: "除草剂", tip: "词根 herb（草本）+ -cide（杀灭）" },
+    { id: "d9_60", en: "pollution free", pos: "adj.", cn: "无污染的，无公害的", tip: "常带连字符作定语：pollution-free environment/energy" },
+    { id: "d9_61", en: "courtesy", pos: "n.", cn: "礼貌，谦恭；免费提供的服务", tip: "熟词僻义！搭配 courtesy shuttle/bus（酒店免费接驳车）" },
+    { id: "d9_62", en: "get along with", pos: "phr.", cn: "与……相处融洽", tip: "职场人际沟通听力高频短语" },
+    { id: "d9_63", en: "sincere", pos: "adj.", cn: "真诚的，诚挚的", tip: "商务书信结尾常见 Sincerely yours；搭配 sincere apology（诚挚的歉意）" },
+    { id: "d9_64", en: "apology", pos: "n.", cn: "道歉，致歉", tip: "动词 apologize；搭配 offer/accept an apology" }
   ],
   part5: [
     {
@@ -162,6 +178,33 @@ window.TOEIC_DATA.days.push({
       tag: "公告固定表达",
       explain: "on company premises 意为“在公司场区内”，premises 必须用复数形式。",
       translation: "公司场区内任何地方均严禁吸烟，包括室外停车场。"
+    },
+    {
+      id: "d9_p5_13",
+      sentence: "The Greenwood _______ will hold a community meeting this Saturday to discuss upgrades to the children's playground.",
+      options: ["housing complex", "courtesy", "apology", "sewerage"],
+      answer: 0,
+      tag: "社区公告",
+      explain: "召开社区会议讨论升级儿童游乐场的主体是“住宅小区（housing complex）”。",
+      translation: "格林伍德住宅小区将于本周六召开社区会议，讨论儿童游乐场的升级方案。"
+    },
+    {
+      id: "d9_p5_14",
+      sentence: "Our hotel provides a _______ shuttle bus that runs between the main entrance and the airport every thirty minutes.",
+      options: ["courtesy", "mandatory", "contagious", "sincere"],
+      answer: 0,
+      tag: "熟词僻义",
+      explain: "courtesy shuttle/bus 是托业酒店与机场场景超高频搭配，意为“免费接驳巴士”。",
+      translation: "本酒店提供每三十分钟一班往返正门与机场的免费接驳巴士。"
+    },
+    {
+      id: "d9_p5_15",
+      sentence: "Please accept our _______ apology for the delay in shipping your custom-ordered dining table.",
+      options: ["sincere", "palatable", "suburban", "vital"],
+      answer: 0,
+      tag: "道歉信固定搭配",
+      explain: "accept one's sincere apology 意为“接受某人诚挚的歉意”，是客服道歉信经典表达。",
+      translation: "对于您定制餐桌的发货延误，敬请接受我们最诚挚的歉意。"
     }
   ]
 });
