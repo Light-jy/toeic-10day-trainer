@@ -245,6 +245,14 @@
   let selectedMode = "mc_en2cn";
   let selectedCount = 15;
   let activeQuiz = null; // { questions, index, correct, wrong, wrongItems, mode, scope, isMistakeSession, answeredCurrent, hintLevel }
+  let autoAdvanceTimer = null;
+
+  function clearAutoAdvance() {
+    if (autoAdvanceTimer) {
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+    }
+  }
 
   // DOM helpers
   const $ = (sel) => document.querySelector(sel);
@@ -293,6 +301,58 @@
     if (match) utter.voice = match;
 
     window.speechSynthesis.speak(utter);
+  }
+
+  function speakOnceThen(text, onDone) {
+    clearAutoAdvance();
+    let finished = false;
+    let fallbackTimer = null;
+
+    function complete() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(fallbackTimer);
+      clearAutoAdvance();
+      onDone();
+    }
+
+    if (!("speechSynthesis" in window)) {
+      autoAdvanceTimer = setTimeout(complete, 1600);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    const accent = ($("#voice-accent") && $("#voice-accent").value) || "en-US";
+    const rate = parseFloat(($("#voice-rate") && $("#voice-rate").value) || "0.95");
+    utter.lang = accent;
+    utter.rate = rate;
+
+    const voices = window.speechSynthesis.getVoices();
+    const match = voices.find((v) => v.lang === accent) || voices.find((v) => v.lang.startsWith("en"));
+    if (match) utter.voice = match;
+
+    utter.onend = () => {
+      if (finished) return;
+      clearTimeout(fallbackTimer);
+      autoAdvanceTimer = setTimeout(complete, 450);
+    };
+    utter.onerror = () => {
+      if (finished) return;
+      clearTimeout(fallbackTimer);
+      autoAdvanceTimer = setTimeout(complete, 1200);
+    };
+
+    // Safety fallback in case a mobile WebView fails to fire onend
+    const estMs = Math.min(5500, Math.max(2400, text.length * 160 + 1500));
+    fallbackTimer = setTimeout(complete, estMs);
+
+    try {
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      clearTimeout(fallbackTimer);
+      autoAdvanceTimer = setTimeout(complete, 1500);
+    }
   }
 
   // Navigation
@@ -489,6 +549,7 @@
 
   // VIEW 3: QUIZ ENGINE
   function showQuizSetup() {
+    clearAutoAdvance();
     $("#quiz-setup").classList.remove("hidden");
     $("#quiz-runner").classList.add("hidden");
     $("#quiz-summary").classList.add("hidden");
@@ -851,8 +912,39 @@
     activeQuiz.wrongItems.push(q);
     recordMistake(q);
     saveState();
-    showToast(`已加入错题本：${q.word.en} — ${q.word.cn}`);
-    goNextQuestion();
+
+    const dkBtn = $("#btn-dont-know");
+    if (dkBtn) dkBtn.disabled = true;
+
+    $$("#question-card .option-btn").forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === q.answerIndex) btn.classList.add("correct");
+    });
+
+    $("#live-correct").textContent = activeQuiz.correct;
+    $("#live-wrong").textContent = activeQuiz.wrong;
+
+    $("#q-feedback").innerHTML = `
+      <div class="feedback-box bad">
+        <div class="feedback-title">📌 已加入错题本 · 正在朗读，读完自动跳下一题...</div>
+        <div><strong>${escapeHtml(q.word.en)}</strong> (${escapeHtml(q.word.pos)}) — ${escapeHtml(q.word.cn)}</div>
+        <div style="margin-top:5px;">💡 ${escapeHtml(q.word.tip)}</div>
+        ${q.word.errata ? `<div style="margin-top:5px;">⚠️ 勘误提示：${escapeHtml(q.word.errata)}</div>` : ""}
+      </div>
+    `;
+
+    const nextBtn = $("#btn-next-q");
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = activeQuiz.index + 1 === activeQuiz.questions.length ? "立即看总结 →" : "立即下一题 →";
+    nextBtn.onclick = goNextQuestion;
+
+    const stepQuiz = activeQuiz;
+    const stepIdx = activeQuiz.index;
+    speakOnceThen(q.word.en, () => {
+      if (activeQuiz === stepQuiz && activeQuiz.index === stepIdx) {
+        goNextQuestion();
+      }
+    });
   }
 
   function handleMultipleChoiceAnswer(q, chosenIdx) {
@@ -963,6 +1055,7 @@
   }
 
   function goNextQuestion() {
+    clearAutoAdvance();
     if (!activeQuiz) return;
     if (activeQuiz.index + 1 < activeQuiz.questions.length) {
       activeQuiz.index += 1;
