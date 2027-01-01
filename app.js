@@ -576,6 +576,7 @@
       mode: meta.mode,
       scope: meta.scope,
       isMistakeSession: !!meta.isMistakeSession,
+      mistakeMode: meta.mistakeMode || "mc_en2cn",
       answeredCurrent: false,
       hintLevel: 0
     };
@@ -1006,7 +1007,7 @@
     `;
 
     $("#btn-retry-quiz").addEventListener("click", () => {
-      if (activeQuiz.isMistakeSession) launchMistakeQuiz();
+      if (activeQuiz.isMistakeSession) launchMistakeQuiz(activeQuiz.mistakeMode || "mc_en2cn");
       else launchConfiguredQuiz();
     });
     const retryWrong = $("#btn-retry-wrong");
@@ -1016,7 +1017,8 @@
         startQuiz(shuffle(items), {
           mode: activeQuiz.mode,
           scope: activeQuiz.scope,
-          isMistakeSession: true
+          isMistakeSession: true,
+          mistakeMode: activeQuiz.mistakeMode
         });
       });
     }
@@ -1078,22 +1080,16 @@
     });
   }
 
-  function launchMistakeQuiz() {
-    if (!state.mistakes.length) {
-      showToast("错题本为空，太棒了！");
+  function launchMistakeQuiz(reviewMode) {
+    const mode = reviewMode === "mc_cn2en" ? "mc_cn2en" : "mc_en2cn";
+    const wordMistakes = state.mistakes.filter((m) => m.kind === "word" && WORD_MAP[m.id]);
+    if (!wordMistakes.length) {
+      showToast(state.mistakes.length ? "错题本中暂无词汇错题（仅有 Part 5 句型题）" : "错题本为空，太棒了！");
       return;
     }
-    const questions = [];
-    state.mistakes.forEach((m, idx) => {
-      if (m.kind === "word" && WORD_MAP[m.id]) {
-        const mode = idx % 2 === 0 ? "mc_cn2en" : "spelling";
-        questions.push(buildWordQuestion(WORD_MAP[m.id], mode, ALL_WORDS));
-      } else if (m.kind === "part5" && PART5_MAP[m.id]) {
-        questions.push(buildPart5Question(PART5_MAP[m.id]));
-      }
-    });
+    const questions = wordMistakes.map((m) => buildWordQuestion(WORD_MAP[m.id], mode, ALL_WORDS));
     switchView("quiz");
-    startQuiz(shuffle(questions), { mode: "mistakes", scope: "all", isMistakeSession: true });
+    startQuiz(shuffle(questions), { mode: "mistakes", scope: "all", isMistakeSession: true, mistakeMode: mode });
   }
 
   // VIEW 5: ERRATA
@@ -1168,8 +1164,9 @@
 
     $("#btn-launch-quiz").addEventListener("click", launchConfiguredQuiz);
     $("#btn-exit-quiz").addEventListener("click", showQuizSetup);
-    $("#btn-practice-mistakes").addEventListener("click", launchMistakeQuiz);
-    $("#btn-quick-mistake-quiz").addEventListener("click", launchMistakeQuiz);
+    $("#btn-mistakes-en2cn").addEventListener("click", () => launchMistakeQuiz("mc_en2cn"));
+    $("#btn-mistakes-cn2en").addEventListener("click", () => launchMistakeQuiz("mc_cn2en"));
+    $("#btn-quick-mistake-quiz").addEventListener("click", () => switchView("mistakes"));
 
     $("#btn-clear-mistakes").addEventListener("click", () => {
       if (!state.mistakes.length) return;
